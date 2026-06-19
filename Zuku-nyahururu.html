@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nyahururu Cables – Zuku Distributor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --zuku-blue:#0057A8;--zuku-blue-dark:#003D7A;--zuku-blue-light:#E6F1FB;
+  --zuku-orange:#F47920;--zuku-orange-dark:#D45F00;--zuku-orange-light:#FFF3E8;
+  --radius:8px;--radius-lg:12px;--shadow:0 2px 8px rgba(0,0,0,.10);
+}
+[data-theme="light"]{--bg:#F8F9FA;--surface:#fff;--surface2:#F1F3F5;--border:#E9ECEF;--text:#212529;--text2:#6C757D;--text3:#ADB5BD;--nav-bg:#0057A8;--nav-text:#fff;}
+[data-theme="dark"]{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:#2e3250;--text:#E8EAF0;--text2:#9399B2;--text3:#555A7A;--nav-bg:#0a0e1a;--nav-text:#E8EAF0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+input,select,textarea{font-family:inherit}
+.theme-fab{position:fixed;bottom:1.5rem;left:1.5rem;width:46px;height:46px;border-radius:50%;background:var(--zuku-blue);color:#fff;border:none;font-size:1.2rem;display:flex;align-items:center;justify-content:center;z-index:500;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.theme-fab:hover{background:var(--zuku-blue-dark)}
+nav{background:var(--nav-bg);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:.5rem}
+.nav-brand{display:flex;align-items:center;gap:12px}
+.nav-divider{width:1px;height:32px;background:rgba(255,255,255,.2)}
+.nav-title{color:var(--nav-text);font-weight:700;font-size:15px;line-height:1.2}
+.nav-title span{color:#F5C518;display:block;font-size:10px;font-weight:400;opacity:.9}
+.nav-links{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nav-btn{background:none;border:1.5px solid rgba(255,255,255,.25);color:var(--nav-text);padding:6px 13px;border-radius:var(--radius);font-size:12.5px}
+.nav-btn:hover{background:rgba(255,255,255,.12)}
+.nav-btn.primary{background:var(--zuku-orange);border-color:var(--zuku-orange);color:#fff}
+.nav-btn.primary:hover{background:var(--zuku-orange-dark)}
+.nav-user{display:flex;align-items:center;gap:8px;color:var(--nav-text);font-size:13px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--zuku-orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff}
+.cart-wrap{position:relative;display:inline-flex}
+.cart-dot{position:absolute;top:-5px;right:-6px;background:var(--zuku-orange);color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:1px 5px;min-width:16px;text-align:center}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(135deg,#003D7A 0%,#0057A8 60%,#0070CC 100%);padding:4rem 2rem;text-align:center;color:#fff}
+.hero h1{font-size:2.2rem;font-weight:700;margin-bottom:.75rem}
+.hero h1 span{color:#F5C518}
+.hero p{font-size:.95rem;opacity:.85;max-width:520px;margin:0 auto 1.75rem;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:10px 22px;border-radius:var(--radius);font-size:14px;font-weight:600;border:none}
+.btn-orange{background:var(--zuku-orange);color:#fff}
+.btn-orange:hover{background:var(--zuku-orange-dark)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-blue{background:var(--zuku-blue);color:#fff}
+.btn-blue:hover{background:var(--zuku-blue-dark)}
+.btn-gray{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-sm{padding:6px 12px;font-size:.78rem}
+.btn-icon{width:32px;height:32px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--surface);font-size:.85rem}
+.btn-icon:hover{background:var(--surface2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));background:var(--surface);border-bottom:1px solid var(--border)}
+.stat-item{padding:.9rem 1rem;text-align:center;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:1.35rem;font-weight:700;color:var(--zuku-blue)}
+.stat-label{font-size:11px;color:var(--text2);margin-top:2px}
+.section{padding:2.5rem 1.5rem;max-width:1150px;margin:0 auto}
+.section-title{font-size:1.35rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.3rem}
+.section-sub{color:var(--text2);font-size:.87rem;margin-bottom:1.5rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.product-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;position:relative}
+.product-card:hover{box-shadow:var(--shadow);border-color:var(--zuku-blue)}
+.product-card.selectable{cursor:pointer}
+.product-card.selected{border-color:var(--zuku-orange);box-shadow:0 0 0 2px var(--zuku-orange-light)}
+.product-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:var(--zuku-blue-light);position:relative}
+[data-theme="dark"] .product-img{background:#1a2a40}
+.stock-pill{position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;padding:3px 8px;border-radius:10px;text-transform:uppercase}
+.stock-low{background:#FFF3CD;color:#856404}
+.stock-out{background:#F8D7DA;color:#721C24}
+[data-theme="dark"] .stock-low{background:rgba(133,100,4,.35);color:#F5C518}
+[data-theme="dark"] .stock-out{background:rgba(114,28,36,.35);color:#FCA5A5}
+.product-body{padding:.9rem}
+.product-badge{display:inline-block;background:var(--zuku-orange-light);color:var(--zuku-orange-dark);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:.4rem;text-transform:uppercase}
+[data-theme="dark"] .product-badge{background:rgba(244,121,32,.15);color:#F47920}
+.product-name{font-weight:700;font-size:.9rem;margin-bottom:.3rem;color:var(--text)}
+.product-desc{font-size:.78rem;color:var(--text2);line-height:1.5;margin-bottom:.65rem}
+.product-price{font-size:1.2rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.65rem}
+.product-price span{font-size:.75rem;font-weight:400;color:var(--text2)}
+.add-to-cart{width:100%;padding:8px;border-radius:var(--radius);background:var(--zuku-blue);color:#fff;font-weight:600;font-size:.82rem;border:none}
+.add-to-cart:hover{background:var(--zuku-blue-dark)}
+.add-to-cart:disabled{background:var(--text3);cursor:not-allowed}
+.view-details-btn{width:100%;padding:8px;border-radius:var(--radius);background:var(--surface2);color:var(--zuku-blue);font-weight:600;font-size:.82rem;border:1.5px solid var(--zuku-blue)}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200}
+.cart-overlay.open{display:flex;justify-content:flex-end}
+.cart-panel{background:var(--surface);width:350px;max-width:100%;height:100%;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:.9rem;border-left:1px solid var(--border)}
+.cart-header{display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-size:1rem;font-weight:700;color:var(--zuku-blue)}
+.cart-close{background:none;border:none;font-size:1.4rem;color:var(--text2)}
+.cart-item{display:flex;gap:10px;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border)}
+.cart-item-icon{font-size:1.6rem;width:42px;height:42px;background:var(--zuku-blue-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .cart-item-icon{background:#1a2a40}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:.82rem;font-weight:600;color:var(--text)}
+.cart-item-price{font-size:.76rem;color:var(--text2)}
+.qty-ctrl{display:flex;align-items:center;gap:5px;margin-top:3px}
+.qty-btn{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.qty-val{font-size:.82rem;font-weight:600;min-width:18px;text-align:center;color:var(--text)}
+.remove-btn{color:var(--text3);background:none;border:none;font-size:1rem}
+.cart-total-row{display:flex;justify-content:space-between;font-size:.87rem;margin-bottom:.4rem;color:var(--text)}
+.cart-total-row.grand{font-weight:700;font-size:1.05rem;color:var(--zuku-blue)}
+.cart-empty{text-align:center;color:var(--text2);padding:2rem 0;font-size:.87rem}
+.auth-wrap{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--bg)}
+.auth-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:2.25rem;width:100%;max-width:410px}
+.auth-title{font-size:1.25rem;font-weight:700;text-align:center;color:var(--zuku-blue);margin-bottom:.3rem}
+.auth-sub{text-align:center;font-size:.82rem;color:var(--text2);margin-bottom:1.5rem}
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:var(--radius);border:1.5px solid var(--border);font-size:.87rem;outline:none;background:var(--surface);color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--zuku-blue)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.btn-full{width:100%;padding:11px;border-radius:var(--radius);font-size:.9rem;font-weight:700;border:none;cursor:pointer;margin-top:.4rem}
+.auth-switch{text-align:center;font-size:.82rem;color:var(--text2);margin-top:1rem}
+.auth-switch a{color:var(--zuku-orange);font-weight:600;cursor:pointer}
+.role-tabs{display:flex;gap:7px;margin-bottom:1.1rem}
+.role-tab{flex:1;padding:8px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface2);font-size:.8rem;font-weight:600;color:var(--text2);cursor:pointer;text-align:center}
+.role-tab.active{border-color:var(--zuku-blue);background:var(--zuku-blue-light);color:var(--zuku-blue)}
+[data-theme="dark"] .role-tab.active{background:rgba(0,87,168,.25);color:#60A5FA}
+.checkout-grid{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start}
+@media(max-width:768px){.checkout-grid{grid-template-columns:1fr}.admin-layout{grid-template-columns:1fr !important}.admin-sidebar{flex-direction:row !important;overflow-x:auto}}
+.checkout-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.35rem;margin-bottom:1rem}
+.checkout-card h3{font-size:.95rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.9rem;padding-bottom:.65rem;border-bottom:1px solid var(--border)}
+.order-item{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;font-size:.84rem;border-bottom:1px solid var(--border);color:var(--text)}
+.order-item:last-child{border:none}
+.order-item-price{font-weight:700;color:var(--zuku-blue)}
+.mpesa-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;font-size:.82rem;line-height:1.9;color:var(--text)}
+.mpesa-box b{color:var(--zuku-blue)}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700;text-transform:uppercase}
+.status-pending{background:#FFF3CD;color:#856404}
+.status-confirmed{background:#D1ECF1;color:#0C5460}
+.status-shipped{background:#CCE5FF;color:#004085}
+.status-delivered{background:#D4EDDA;color:#155724}
+.status-cancelled{background:#F8D7DA;color:#721C24}
+.status-completed{background:#D4EDDA;color:#155724}
+[data-theme="dark"] .status-pending{background:rgba(133,100,4,.25);color:#F5C518}
+[data-theme="dark"] .status-confirmed{background:rgba(12,84,96,.3);color:#67E8F9}
+[data-theme="dark"] .status-shipped{background:rgba(0,64,133,.3);color:#93C5FD}
+[data-theme="dark"] .status-delivered{background:rgba(21,87,36,.3);color:#86EFAC}
+[data-theme="dark"] .status-cancelled{background:rgba(114,28,36,.3);color:#FCA5A5}
+[data-theme="dark"] .status-completed{background:rgba(21,87,36,.3);color:#86EFAC}
+.track-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.35rem;margin-bottom:1rem}
+.track-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.timeline{padding:.75rem 0}
+.tl-step{display:flex;gap:11px;padding-bottom:1.1rem;position:relative}
+.tl-step:not(:last-child)::before{content:'';position:absolute;left:12px;top:26px;width:2px;height:calc(100% - 8px);background:var(--border)}
+.tl-step.done::before{background:var(--zuku-blue)}
+.tl-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;z-index:1;color:var(--text2)}
+.tl-step.done .tl-dot{background:var(--zuku-blue);border-color:var(--zuku-blue);color:#fff}
+.tl-step.active .tl-dot{border-color:var(--zuku-orange);background:var(--zuku-orange-light)}
+.tl-label{font-size:.84rem;font-weight:600;color:var(--text2);padding-top:3px}
+.tl-step.done .tl-label{color:var(--zuku-blue)}
+.tl-time{font-size:.72rem;color:var(--text3);margin-top:2px}
+.admin-hero{background:linear-gradient(135deg,#0a0e1a,#0d1a3a);padding:1.5rem 1.5rem;color:#fff}
+.admin-layout{display:grid;grid-template-columns:200px 1fr;gap:1.25rem;max-width:1350px;margin:0 auto;padding:1.5rem}
+.admin-sidebar{display:flex;flex-direction:column;gap:4px}
+.admin-tab{padding:10px 14px;border-radius:var(--radius);font-size:.85rem;font-weight:600;color:var(--text2);background:none;border:none;text-align:left}
+.admin-tab:hover{background:var(--surface2)}
+.admin-tab.active{background:var(--zuku-blue);color:#fff}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;margin-bottom:1.5rem}
+.admin-stat{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.1rem}
+.admin-stat-num{font-size:1.7rem;font-weight:700;color:var(--zuku-blue)}
+.admin-stat-label{font-size:.74rem;color:var(--text2);margin-top:2px}
+.table-wrap{overflow-x:auto}
+table.orders-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.orders-table th{background:var(--surface2);padding:.6rem .8rem;text-align:left;font-size:.72rem;font-weight:700;color:var(--text2);text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap}
+.orders-table td{padding:.6rem .8rem;border-bottom:1px solid var(--border);color:var(--text)}
+.orders-table tr:hover td{background:var(--surface2)}
+select.status-sel{border:1px solid var(--border);border-radius:4px;padding:3px 6px;font-size:.78rem;background:var(--surface);color:var(--text)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--surface);border-radius:var(--radius-lg);padding:1.5rem;max-width:480px;width:100%;max-height:88vh;overflow-y:auto}
+.modal-box.wide{max-width:760px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.modal-title{font-size:1.05rem;font-weight:700;color:var(--zuku-blue)}
+.modal-close{background:none;border:none;font-size:1.3rem;color:var(--text2)}
+.cat-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px 5px 5px;font-size:.8rem;margin:3px}
+.cat-chip-icon{width:22px;height:22px;border-radius:50%;background:var(--zuku-blue-light);display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.cat-chip button{background:none;border:none;color:var(--text3);font-size:.85rem;margin-left:2px}
+.inv-row{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.inv-icon{font-size:1.5rem;width:40px;height:40px;background:var(--zuku-blue-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .inv-icon{background:#1a2a40}
+.stock-input{width:70px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:.85rem}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.blog-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;cursor:pointer}
+.blog-card:hover{box-shadow:var(--shadow);border-color:var(--zuku-blue)}
+.blog-cover{height:130px;background:var(--zuku-blue-light);display:flex;align-items:center;justify-content:center;font-size:3rem}
+[data-theme="dark"] .blog-cover{background:#1a2a40}
+.blog-body{padding:1rem}
+.blog-tag{display:inline-block;background:var(--zuku-blue-light);color:var(--zuku-blue);font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:.5rem;text-transform:uppercase}
+[data-theme="dark"] .blog-tag{background:rgba(0,87,168,.25);color:#60A5FA}
+.blog-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;color:var(--text)}
+.blog-excerpt{font-size:.8rem;color:var(--text2);line-height:1.5;margin-bottom:.6rem}
+.blog-meta{display:flex;justify-content:space-between;font-size:.74rem;color:var(--text3)}
+.blog-full{max-width:680px;margin:0 auto}
+.blog-full-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.75rem}
+.like-btn{background:none;border:1.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.82rem;font-weight:600;color:var(--text2);display:inline-flex;align-items:center;gap:6px}
+.like-btn.liked{border-color:var(--zuku-orange);color:var(--zuku-orange);background:var(--zuku-orange-light)}
+[data-theme="dark"] .like-btn.liked{background:rgba(244,121,32,.15)}
+.comment-box{background:var(--surface2);border-radius:var(--radius);padding:.85rem;margin-bottom:.65rem}
+.comment-author{font-weight:700;font-size:.82rem;color:var(--zuku-blue)}
+.comment-text{font-size:.84rem;color:var(--text);margin-top:.2rem;line-height:1.5}
+.comment-time{font-size:.7rem;color:var(--text3);margin-top:.3rem}
+.wa-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#25D366;color:#fff;border-radius:var(--radius-lg);padding:.9rem 1.1rem;font-size:.84rem;font-weight:600;display:none;z-index:999;max-width:300px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wa-toast.show{display:flex;align-items:flex-start;gap:9px}
+.alert{padding:.7rem .9rem;border-radius:var(--radius);font-size:.82rem;margin-bottom:.9rem}
+.alert-success{background:#D4EDDA;color:#155724;border:1px solid #C3E6CB}
+.alert-error{background:#F8D7DA;color:#721C24;border:1px solid #F5C6CB}
+.alert-info{background:var(--zuku-blue-light);color:var(--zuku-blue-dark);border:1px solid #B5D4F4}
+[data-theme="dark"] .alert-success{background:rgba(21,87,36,.3);color:#86EFAC;border-color:rgba(21,87,36,.5)}
+[data-theme="dark"] .alert-error{background:rgba(114,28,36,.3);color:#FCA5A5;border-color:rgba(114,28,36,.5)}
+[data-theme="dark"] .alert-info{background:rgba(0,87,168,.2);color:#93C5FD;border-color:rgba(0,87,168,.4)}
+.hidden{display:none}
+.divider{height:1px;background:var(--border);margin:.9rem 0}
+footer{background:#0a0e1a;color:rgba(255,255,255,.6);text-align:center;padding:1.35rem;font-size:.8rem;margin-top:3rem}
+footer span{color:#F5C518}
+.zuku-logo-sm{height:36px;width:auto}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-height:160px;overflow-y:auto;background:var(--surface2);border-radius:var(--radius);padding:.6rem;border:1px solid var(--border)}
+.emoji-opt{font-size:1.3rem;text-align:center;padding:6px;border-radius:6px;cursor:pointer;background:none;border:none}
+.emoji-opt:hover{background:var(--border)}
+.emoji-opt.selected{background:var(--zuku-blue-light);outline:2px solid var(--zuku-blue)}
+.otc-grid{display:grid;grid-template-columns:1fr 340px;gap:1.25rem;align-items:start}
+@media(max-width:900px){.otc-grid{grid-template-columns:1fr}}
+.otc-search-results{max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);margin-top:.4rem}
+.otc-cust-row{padding:8px 10px;font-size:.83rem;cursor:pointer;border-bottom:1px solid var(--border)}
+.otc-cust-row:hover{background:var(--surface2)}
+.otc-cust-row:last-child{border-bottom:none}
+.selected-customer-box{background:var(--zuku-blue-light);border-radius:var(--radius);padding:.7rem;font-size:.84rem;color:var(--zuku-blue-dark);margin-top:.5rem}
+[data-theme="dark"] .selected-customer-box{background:rgba(0,87,168,.2);color:#93C5FD}
+.pay-method-tabs{display:flex;gap:8px;margin-bottom:.85rem}
+.pay-method-tab{flex:1;padding:9px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface2);font-size:.82rem;font-weight:600;color:var(--text2);text-align:center}
+.pay-method-tab.active{border-color:var(--zuku-orange);background:var(--zuku-orange-light);color:var(--zuku-orange-dark)}
+[data-theme="dark"] .pay-method-tab.active{background:rgba(244,121,32,.15);color:#F47920}
+.zone-row{display:grid;grid-template-columns:1fr auto auto auto;gap:1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<button class="theme-fab" id="theme-fab" onclick="toggleTheme()">🌙</button>
+
+<nav>
+  <div class="nav-brand">
+    <svg class="zuku-logo-sm" viewBox="0 0 130 44" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="34" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#ffffff">zuku</text>
+      <ellipse cx="103" cy="13" rx="9" ry="6" fill="#7DC242" transform="rotate(-45 103 13)"></ellipse>
+      <ellipse cx="119" cy="13" rx="9" ry="6" fill="#F5C518" transform="rotate(45 119 13)"></ellipse>
+      <ellipse cx="103" cy="29" rx="9" ry="6" fill="#F47920" transform="rotate(45 103 29)"></ellipse>
+      <ellipse cx="119" cy="29" rx="9" ry="6" fill="#0089CF" transform="rotate(-45 119 29)"></ellipse>
+      <circle cx="111" cy="21" r="3.5" fill="#fff" opacity=".9"></circle>
+    </svg>
+    <div class="nav-divider"></div>
+    <div class="nav-title">Nyahururu Cables<span id="nav-subtitle">Official Zuku Distributor · Nyahururu</span></div>
+  </div>
+  <div class="nav-links" id="public-nav-links">
+    <button class="nav-btn" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('shop')">Shop</button>
+    <button class="nav-btn" onclick="showPage('blog')">Blog</button>
+    <button class="nav-btn" onclick="showPage('track')">Track Order</button>
+    <button class="nav-btn cart-wrap" onclick="toggleCart()">🛒 Cart<span class="cart-dot" id="cart-badge">0</span></button>
+    <div id="auth-nav" style="display:flex;gap:5px">
+      <button class="nav-btn primary" onclick="showPage('login')">Login</button>
+      <button class="nav-btn" onclick="showPage('signup')">Sign Up</button>
+    </div>
+    <div id="user-nav" style="display:none">
+      <div class="nav-user">
+        <div class="avatar" id="user-avatar">U</div>
+        <span id="user-name-nav" style="color:var(--nav-text)"></span>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+  <div class="nav-links" id="admin-nav-links" style="display:none">
+    <span style="color:rgba(255,255,255,.6);font-size:.78rem">Admin Mode</span>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="cart-overlay" id="cart-overlay">
+  <div class="cart-panel">
+    <div class="cart-header"><div class="cart-title">Your Cart</div><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div id="cart-items-list"></div>
+    <div id="cart-total-section" style="display:none;padding-top:.75rem;border-top:2px solid var(--border)">
+      <div class="field" style="margin-bottom:.6rem"><label>Delivery Zone</label><select id="cart-zone-select" onchange="renderCartPanel()"></select></div>
+      <div class="cart-total-row"><span>Subtotal</span><span id="cart-subtotal">KSh 0</span></div>
+      <div class="cart-total-row"><span>Delivery</span><span id="cart-delivery-fee">KSh 0</span></div>
+      <div class="cart-total-row grand"><span>Total</span><span id="cart-grand">KSh 0</span></div>
+      <button class="btn btn-orange" style="width:100%;padding:10px;margin-top:.75rem;border:none" onclick="goCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="sub-modal">
+  <div class="modal-box">
+    <div class="modal-header"><div class="modal-title" id="sub-modal-title">Package</div><button class="modal-close" onclick="closeModal('sub-modal')">✕</button></div>
+    <div id="sub-modal-body"></div>
+  </div>
+</div>
+
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Your Trusted <span>Zuku</span> Distributor<br>in Nyahururu</h1>
+    <p>Shop for authentic Zuku satellite kits, decoders and accessories. Fast local delivery, real-time order tracking, and expert support.</p>
+    <div class="hero-btns">
+      <button class="btn btn-orange" onclick="showPage('shop')">Browse Products</button>
+      <button class="btn btn-outline" onclick="showPage('track')">Track My Order</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Zuku Channels</div></div>
+    <div class="stat-item"><div class="stat-num">KSh 449</div><div class="stat-label">Monthly From</div></div>
+    <div class="stat-item"><div class="stat-num">24hrs</div><div class="stat-label">Local Delivery</div></div>
+    <div class="stat-item"><div class="stat-num">Nationwide</div><div class="stat-label">Satellite Coverage</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Featured Products</div>
+    <div class="section-sub">Authentic Zuku kits and accessories, ready to ship from Nyahururu</div>
+    <div class="products-grid" id="home-products"></div>
+  </div>
+  <div style="background:var(--zuku-blue-light);padding:2.25rem 2rem;text-align:center">
+    <div style="font-size:1.25rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.4rem">Kenya-Wide Satellite Coverage</div>
+    <p style="color:var(--text2);font-size:.87rem;max-width:480px;margin:0 auto 1.1rem;line-height:1.6">Over 100 channels. Packages from KSh 449 per month, available everywhere in Kenya.</p>
+    <button class="btn btn-blue" onclick="showPage('shop')">Shop All Products</button>
+  </div>
+</div>
+
+<div class="page" id="page-shop">
+  <div style="background:var(--zuku-blue);padding:1.75rem 1.5rem;color:#fff">
+    <div style="max-width:1150px;margin:0 auto"><h2 style="font-size:1.5rem;font-weight:700">Shop Products</h2><p style="opacity:.8;font-size:.85rem;margin-top:.2rem">Authentic Zuku satellite kits, decoders and accessories</p></div>
+  </div>
+  <div class="section">
+    <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1.35rem" id="filter-tabs"></div>
+    <div class="products-grid" id="shop-products"></div>
+  </div>
+</div>
+
+<div class="page" id="page-blog">
+  <div style="background:var(--zuku-blue);padding:1.75rem 1.5rem;color:#fff"><div style="max-width:1150px;margin:0 auto"><h2 style="font-size:1.5rem;font-weight:700">Updates and News</h2><p style="opacity:.8;font-size:.85rem;margin-top:.2rem">Product updates, promotions and tips from Nyahururu Cables</p></div></div>
+  <div class="section"><div class="blog-grid" id="blog-list"></div></div>
+</div>
+
+<div class="page" id="page-blog-post">
+  <div class="section"><div class="blog-full">
+    <button class="btn btn-gray btn-sm" style="margin-bottom:1rem" onclick="showPage('blog')">Back to Updates</button>
+    <div id="blog-post-content"></div>
+  </div></div>
+</div>
+
+<div class="page" id="page-login">
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="auth-title">Welcome Back</div>
+    <div class="auth-sub">Sign in to your account</div>
+    <div id="login-error" class="alert alert-error hidden"></div>
+    <div class="field"><label>Email Address</label><input type="email" id="login-email" placeholder="you@email.com"></div>
+    <div class="field"><label>Password</label><input type="password" id="login-password" placeholder="Password"></div>
+    <button class="btn btn-orange btn-full" onclick="doLogin()">Sign In</button>
+    <div class="auth-switch">Don't have an account? <a onclick="showPage('signup')">Sign Up</a></div>
+    <div class="divider"></div>
+    <div style="text-align:center;font-size:.76rem;color:var(--text3)">Admin access? <a onclick="showPage('admin-login')" style="color:var(--zuku-blue);font-weight:600;cursor:pointer">Admin Login</a></div>
+  </div></div>
+</div>
+
+<div class="page" id="page-admin-login">
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="auth-title">Admin Login</div>
+    <div class="auth-sub">Restricted, staff only</div>
+    <div id="admin-login-error" class="alert alert-error hidden"></div>
+    <div class="field"><label>Admin Email</label><input type="email" id="admin-email" placeholder="admin@nyahururucables.co.ke"></div>
+    <div class="field"><label>Admin Password</label><input type="password" id="admin-password" placeholder="Password"></div>
+    <button class="btn btn-blue btn-full" onclick="doAdminLogin()">Access Dashboard</button>
+    <div class="auth-switch"><a onclick="showPage('login')" style="color:var(--text2)">Back to Customer Login</a></div>
+    <div class="divider"></div>
+    <div style="background:var(--surface2);border-radius:var(--radius);padding:.75rem;font-size:.76rem;color:var(--text2);text-align:center">Default: admin@nyahururucables.co.ke / admin2024</div>
+  </div></div>
+</div>
+
+<div class="page" id="page-signup">
+  <div class="auth-wrap"><div class="auth-card">
+    <div class="auth-title">Create Account</div>
+    <div class="auth-sub">Join to shop and track your orders</div>
+    <div class="role-tabs">
+      <div class="role-tab active" onclick="setRole('consumer',this)">Consumer</div>
+      <div class="role-tab" onclick="setRole('retailer',this)">Retailer</div>
+    </div>
+    <div id="signup-error" class="alert alert-error hidden"></div>
+    <div id="signup-success" class="alert alert-success hidden"></div>
+    <div class="field-row">
+      <div class="field"><label>First Name</label><input type="text" id="su-fname" placeholder="John"></div>
+      <div class="field"><label>Last Name</label><input type="text" id="su-lname" placeholder="Kamau"></div>
+    </div>
+    <div class="field"><label>Email</label><input type="email" id="su-email" placeholder="you@email.com"></div>
+    <div class="field"><label>Phone (WhatsApp)</label><input type="tel" id="su-phone" placeholder="+254712345678"></div>
+    <div class="field" id="biz-field" style="display:none"><label>Business Name</label><input type="text" id="su-biz" placeholder="Your Shop Name"></div>
+    <div class="field"><label>Town / Area</label><input type="text" id="su-town" placeholder="e.g. Nyahururu"></div>
+    <div class="field"><label>Password</label><input type="password" id="su-password" placeholder="Create a password"></div>
+    <button class="btn btn-orange btn-full" onclick="doSignup()">Create Account</button>
+    <div class="auth-switch">Already have an account? <a onclick="showPage('login')">Sign In</a></div>
+  </div></div>
+</div>
+
+<div class="page" id="page-checkout">
+  <div style="background:var(--zuku-blue);padding:1.75rem 1.5rem;color:#fff"><div style="max-width:1150px;margin:0 auto"><h2 style="font-size:1.4rem;font-weight:700">Checkout</h2></div></div>
+  <div class="section">
+    <div class="checkout-grid">
+      <div>
+        <div class="checkout-card">
+          <h3>Delivery Details</h3>
+          <div class="field"><label>Full Name</label><input type="text" id="co-name" placeholder="Full name"></div>
+          <div class="field"><label>Phone Number</label><input type="tel" id="co-phone" placeholder="+254..."></div>
+          <div class="field"><label>Delivery Zone</label><select id="co-zone"></select></div>
+          <div class="field"><label>Detailed Address</label><input type="text" id="co-address" placeholder="e.g. near Barclays, Nyahururu Town"></div>
+          <div class="field"><label>Delivery Notes (optional)</label><input type="text" id="co-notes" placeholder="Any special instructions"></div>
+        </div>
+        <div class="checkout-card">
+          <h3>Pay via Lipa na M-Pesa</h3>
+          <div class="mpesa-box"><b>Paybill:</b> 320323<br><b>Account:</b> Your phone number<br><b>Amount:</b> <span id="mpesa-amount" style="color:var(--zuku-blue);font-weight:700">KSh 0</span></div>
+          <div class="field" style="margin-top:.75rem"><label>M-Pesa Confirmation Code</label><input type="text" id="co-mpesa-code" placeholder="e.g. QH12345XYZ" style="text-transform:uppercase"></div>
+          <div id="checkout-error" class="alert alert-error hidden"></div>
+          <button class="btn btn-orange btn-full" onclick="placeCustomerOrder()">Place Order and Notify Admin</button>
+        </div>
+      </div>
+      <div><div class="checkout-card">
+        <h3>Order Summary</h3>
+        <div id="checkout-items"></div>
+        <div class="divider"></div>
+        <div class="cart-total-row"><span>Subtotal</span><span id="co-subtotal">KSh 0</span></div>
+        <div class="cart-total-row"><span>Delivery</span><span id="co-delivery">KSh 0</span></div>
+        <div class="cart-total-row grand" style="margin-top:.4rem"><span>Total</span><span id="co-total">KSh 0</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-track">
+  <div style="background:var(--zuku-blue);padding:1.75rem 1.5rem;color:#fff"><div style="max-width:700px;margin:0 auto"><h2 style="font-size:1.4rem;font-weight:700">Track Your Orders</h2><p style="opacity:.8;font-size:.85rem;margin-top:.3rem">Sign in to see your order history and live status</p></div></div>
+  <div class="section">
+    <div style="max-width:700px;margin:0 auto" id="track-page-body"></div>
+  </div>
+</div>
+
+<div class="page" id="page-admin">
+  <div class="admin-hero">
+    <div style="max-width:1350px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem">
+      <div><div style="font-weight:700;font-size:1.1rem;color:#fff">Admin Dashboard</div><div style="font-size:.78rem;color:rgba(255,255,255,.6)">Nyahururu Cables Management</div></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:rgba(244,121,32,.2);color:#F47920;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:10px;border:1px solid rgba(244,121,32,.35)">ADMIN</span>
+        <button class="nav-btn" style="border-color:rgba(255,255,255,.25);color:#fff" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <button class="admin-tab active" onclick="showAdminTab('overview',this)">Overview</button>
+      <button class="admin-tab" onclick="showAdminTab('orders',this)">Orders</button>
+      <button class="admin-tab" onclick="showAdminTab('otc',this)">Over-the-Counter Sale</button>
+      <button class="admin-tab" onclick="showAdminTab('inventory',this)">Inventory</button>
+      <button class="admin-tab" onclick="showAdminTab('products',this)">Products</button>
+      <button class="admin-tab" onclick="showAdminTab('categories',this)">Categories</button>
+      <button class="admin-tab" onclick="showAdminTab('zones',this)">Delivery Zones</button>
+      <button class="admin-tab" onclick="showAdminTab('blogadmin',this)">Blog</button>
+    </div>
+    <div>
+      <div class="admin-panel active" id="admin-tab-overview">
+        <div class="admin-grid" id="admin-stats"></div>
+        <div class="checkout-card" id="low-stock-card"></div>
+      </div>
+      <div class="admin-panel" id="admin-tab-orders">
+        <div class="checkout-card">
+          <h3>All Orders</h3>
+          <div class="table-wrap"><table class="orders-table">
+            <thead><tr><th>Order ID</th><th>Source</th><th>Customer</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody id="admin-orders-body"></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-otc">
+        <div class="otc-grid">
+          <div>
+            <div class="checkout-card">
+              <h3>Select Products</h3>
+              <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem" id="otc-filter-tabs"></div>
+              <div class="products-grid" id="otc-products-grid"></div>
+            </div>
+          </div>
+          <div>
+            <div class="checkout-card">
+              <h3>Sale Cart</h3>
+              <div id="otc-cart-list"></div>
+              <div class="divider"></div>
+              <div class="cart-total-row grand"><span>Total</span><span id="otc-total">KSh 0</span></div>
+            </div>
+            <div class="checkout-card">
+              <h3>Customer</h3>
+              <input type="text" id="otc-cust-search" placeholder="Search registered customer by name or phone" oninput="searchOtcCustomer(this.value)">
+              <div class="otc-search-results hidden" id="otc-search-results"></div>
+              <div id="otc-selected-customer"></div>
+              <div class="divider"></div>
+              <div style="font-size:.78rem;color:var(--text2);margin-bottom:.5rem">Or enter walk-in details:</div>
+              <div class="field"><label>Customer Name</label><input type="text" id="otc-walkin-name" placeholder="Walk-in customer name"></div>
+              <div class="field"><label>Phone Number</label><input type="tel" id="otc-walkin-phone" placeholder="+254..."></div>
+            </div>
+            <div class="checkout-card">
+              <h3>Payment</h3>
+              <div class="pay-method-tabs">
+                <button class="pay-method-tab active" onclick="setOtcPayMethod('mpesa',this)">M-Pesa</button>
+                <button class="pay-method-tab" onclick="setOtcPayMethod('cash',this)">Cash</button>
+                <button class="pay-method-tab" onclick="setOtcPayMethod('card',this)">Card</button>
+              </div>
+              <div id="otc-mpesa-code-field" class="field"><label>M-Pesa Confirmation Code</label><input type="text" id="otc-mpesa-code" placeholder="e.g. QH12345XYZ" style="text-transform:uppercase"></div>
+              <div id="otc-error" class="alert alert-error hidden"></div>
+              <button class="btn btn-orange btn-full" onclick="processOtcPayment()">Process Payment</button>
+              <div id="otc-complete-section" class="hidden">
+                <div class="alert alert-success" style="margin-top:.75rem">Payment received. Ready to finalize.</div>
+                <button class="btn btn-blue btn-full" onclick="completeOtcSale()">Mark Sale Complete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-inventory">
+        <div class="checkout-card">
+          <h3>Stock Levels</h3>
+          <div class="field" style="margin-bottom:1rem"><label>Low-stock alert threshold</label><input type="number" id="low-stock-threshold" value="5" min="0" style="max-width:120px" onchange="updateThreshold(this.value)"></div>
+          <div id="inventory-list"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-products">
+        <div class="checkout-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;padding-bottom:.65rem;border-bottom:1px solid var(--border)">
+            <h3 style="margin:0;padding:0;border:none">Manage Products</h3>
+            <button class="btn btn-orange btn-sm" onclick="openProductModal()">Add Product</button>
+          </div>
+          <div id="admin-products-list" style="margin-top:1rem"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-categories">
+        <div class="checkout-card">
+          <h3>Manage Categories</h3>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
+            <input type="text" id="new-cat-name" placeholder="Category name" style="flex:1;min-width:160px;padding:9px 11px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--text)">
+            <input type="text" id="new-cat-icon" placeholder="Emoji icon" style="width:120px;padding:9px 11px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--text)">
+            <button class="btn btn-blue btn-sm" onclick="addCategory()">Add</button>
+          </div>
+          <div id="categories-list"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-zones">
+        <div class="checkout-card">
+          <h3>Delivery Zones and Pricing</h3>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
+            <input type="text" id="new-zone-name" placeholder="Zone name" style="flex:1;min-width:160px;padding:9px 11px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--text)">
+            <input type="number" id="new-zone-fee" placeholder="Fee (KSh)" style="width:130px;padding:9px 11px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);color:var(--text)">
+            <button class="btn btn-blue btn-sm" onclick="addZone()">Add Zone</button>
+          </div>
+          <div id="zones-list"></div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="admin-tab-blogadmin">
+        <div class="checkout-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0;padding-bottom:.65rem;border-bottom:1px solid var(--border)">
+            <h3 style="margin:0;padding:0;border:none">Manage Blog Posts</h3>
+            <button class="btn btn-orange btn-sm" onclick="openBlogModal()">New Post</button>
+          </div>
+          <div id="admin-blog-list" style="margin-top:1rem"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box wide">
+    <div class="modal-header"><div class="modal-title" id="product-modal-title">Add Product</div><button class="modal-close" onclick="closeModal('product-modal')">✕</button></div>
+    <input type="hidden" id="pm-id">
+    <div class="field"><label>Product Name</label><input type="text" id="pm-name" placeholder="e.g. Zuku HD Decoder"></div>
+    <div class="field-row">
+      <div class="field"><label>Category</label><select id="pm-category"></select></div>
+      <div class="field"><label>Badge text</label><input type="text" id="pm-badge" placeholder="e.g. Best Value"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Price (KSh)</label><input type="number" id="pm-price" placeholder="1999"></div>
+      <div class="field" id="pm-stock-field"><label>Stock Quantity</label><input type="number" id="pm-stock" placeholder="20"></div>
+    </div>
+    <div class="field"><label>Description</label><textarea id="pm-desc" rows="2" placeholder="Short product description"></textarea></div>
+    <div class="field" id="pm-channels-field" style="display:none">
+      <label>Subscription Channels (one per line)</label>
+      <textarea id="pm-channels" rows="5" placeholder="NTV"></textarea>
+    </div>
+    <div class="field">
+      <label>Product Icon (Emoji)</label>
+      <input type="text" id="pm-icon" placeholder="Selected emoji appears here, or type your own" style="margin-bottom:.5rem">
+      <div class="emoji-grid" id="emoji-grid"></div>
+    </div>
+    <div id="product-modal-error" class="alert alert-error hidden"></div>
+    <button class="btn btn-orange btn-full" onclick="saveProduct()">Save Product</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="blog-modal">
+  <div class="modal-box">
+    <div class="modal-header"><div class="modal-title" id="blog-modal-title">New Blog Post</div><button class="modal-close" onclick="closeModal('blog-modal')">✕</button></div>
+    <input type="hidden" id="bm-id">
+    <div class="field"><label>Title</label><input type="text" id="bm-title" placeholder="e.g. New Ultra Package Now Available"></div>
+    <div class="field-row">
+      <div class="field"><label>Tag</label><select id="bm-tag"><option>New Products</option><option>Promotions</option><option>Tips</option><option>Announcements</option></select></div>
+      <div class="field"><label>Cover Icon (emoji)</label><input type="text" id="bm-icon" placeholder="emoji"></div>
+    </div>
+    <div class="field"><label>Content</label><textarea id="bm-content" rows="6" placeholder="Write the full post content"></textarea></div>
+    <div id="blog-modal-error" class="alert alert-error hidden"></div>
+    <button class="btn btn-orange btn-full" onclick="saveBlogPost()">Publish Post</button>
+  </div>
+</div>
+
+<div class="page" id="page-confirmed">
+  <div style="min-height:75vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--bg)">
+    <div style="background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:2.25rem;max-width:460px;width:100%;text-align:center">
+      <div style="font-size:3rem;margin-bottom:.65rem">✅</div>
+      <div style="font-size:1.35rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.4rem">Order Placed!</div>
+      <div id="confirmed-id" style="font-size:.82rem;color:var(--text2);margin-bottom:.9rem"></div>
+      <div class="alert alert-success" id="confirmed-msg"></div>
+      <div style="display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem">
+        <button class="btn btn-blue" onclick="showPage('track')">Track Order</button>
+        <button class="btn btn-gray" onclick="showPage('shop')">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wa-toast" id="wa-toast"><span style="font-size:1.3rem;flex-shrink:0">📱</span><div id="wa-toast-msg"></div></div>
+
+<footer id="site-footer">
+  <b style="color:#fff">Nyahururu Cables</b> — Official Zuku Satellite TV Distributor<br>
+  <span style="margin-top:.3rem;display:inline-block">Nyahururu, Kenya | Phone: +254 XXX XXX XXX | WhatsApp: +254 XXX XXX XXX</span>
+</footer>
+
+<script>
+var EMOJI_LIB = ["📡","🛰️","📺","📻","🔌","🔧","🔁","🎮","💎","⭐","🌍","📶","📦","🏠","🏢","💡","🔋","⚡","🛠️","🧰","📱","💻","🖥️","📞","🎬","📀","💿","🖱️","⌨️","🎵","🔈","🔊","🛜","🌐","🔗","🧲","⚙️","🛒","🚚","📋","✅","🎁","🏷️","💰","💳","📊"];
+
+var categories = JSON.parse(localStorage.getItem("nc_categories") || "null") || [
+  {id:"kit", name:"Full Kits", icon:"📡"},
+  {id:"decoder", name:"Decoders", icon:"📺"},
+  {id:"accessory", name:"Accessories", icon:"🔌"},
+  {id:"subscription", name:"Subscriptions", icon:"⭐"}
+];
+
+var products = JSON.parse(localStorage.getItem("nc_products") || "null") || [
+  {id:"P1", name:"Zuku Full Kit + 1 Month Premium", category:"kit", icon:"📡", price:3999, desc:"Satellite dish, HD decoder, remote, cables, and 1 month premium.", badge:"Best Value", stock:18},
+  {id:"P2", name:"Zuku Full Kit (No Installation)", category:"kit", icon:"🛰️", price:2999, desc:"Satellite dish, HD decoder, remote, and all cables.", badge:"Kit Only", stock:22},
+  {id:"P3", name:"Zuku HD Decoder Only", category:"decoder", icon:"📺", price:1999, desc:"Zuku HD decoder with 1 month basic subscription.", badge:"Decoder", stock:3},
+  {id:"P4", name:"Zuku Smart Package", category:"subscription", icon:"📶", price:449, desc:"Most affordable Zuku subscription. Local and regional channels plus digital radio.", badge:"Monthly", stock:999, channels:["NTV","Citizen TV","KTN","K24","Inooro TV","Radio Citizen","Radio Maisha","Hot 96"]},
+  {id:"P5", name:"Zuku Value Package", category:"subscription", icon:"🌍", price:799, desc:"Mid-tier subscription with more international and news channels.", badge:"Monthly", stock:999, channels:["All Smart channels","BBC News","CNN","Al Jazeera","France 24","CGTN"]},
+  {id:"P6", name:"Zuku Premium Package", category:"subscription", icon:"⭐", price:1199, desc:"Full package, entertainment, sport, kids, movies and more.", badge:"Monthly", stock:999, channels:["All Value channels","FOX","BET","MTV","Nickelodeon","Telemundo","Supersport"]},
+  {id:"P7", name:"Zuku Ultra Package", category:"subscription", icon:"💎", price:1549, desc:"Top-tier package with every channel Zuku offers including Asian and premium.", badge:"Top Tier", stock:999, channels:["All Premium channels","NatGeo","FX","Star Plus","Zee TV","Sony","Discovery Channel"]},
+  {id:"P8", name:"Replacement Remote Control", category:"accessory", icon:"🎮", price:450, desc:"Genuine Zuku HD decoder remote control replacement.", badge:"Accessory", stock:7},
+  {id:"P9", name:"Satellite Coaxial Cable (10m)", category:"accessory", icon:"🔌", price:550, desc:"High-quality coaxial cable, 10 metres.", badge:"Accessory", stock:30},
+  {id:"P10", name:"LNB (Low Noise Blockdown)", category:"accessory", icon:"📻", price:750, desc:"Replacement LNB for Zuku satellite dish.", badge:"Accessory", stock:2},
+  {id:"P11", name:"Satellite Dish Mount / Bracket", category:"accessory", icon:"🔧", price:850, desc:"Heavy-duty steel wall mount bracket.", badge:"Accessory", stock:14},
+  {id:"P12", name:"HDMI Cable (1.5m)", category:"accessory", icon:"🔁", price:350, desc:"High-speed HDMI cable.", badge:"Accessory", stock:25}
+];
+
+var blogPosts = JSON.parse(localStorage.getItem("nc_blog") || "null") || [
+  {id:"B1", title:"Zuku Ultra Package Now Available", tag:"New Products", icon:"💎", content:"We are excited to announce that the Zuku Ultra Package is now in stock at Nyahururu Cables.\n\nVisit our shop page to subscribe today, or contact us via WhatsApp for more details.", author:"Admin", date:new Date(Date.now()-86400000*2).toISOString(), likes:[], comments:[]},
+  {id:"B2", title:"Festive Season Promo: Free Installation", tag:"Promotions", icon:"🎉", content:"This festive season, get free professional installation when you purchase any Zuku Full Kit.\n\nOrder now via our shop or contact us directly.", author:"Admin", date:new Date(Date.now()-86400000*5).toISOString(), likes:[], comments:[]},
+  {id:"B3", title:"How to Troubleshoot a No Signal Error", tag:"Tips", icon:"🔧", content:"Getting a No Signal message? Here are some quick steps:\n\n1. Check that all cables are firmly connected.\n2. Ensure your dish has not shifted position.\n3. Restart your decoder by unplugging it for 30 seconds.\n4. Check for an LNB fault.\n\nIf the problem persists, contact our technicians.", author:"Admin", date:new Date(Date.now()-86400000*9).toISOString(), likes:[], comments:[]}
+];
+
+var zones = JSON.parse(localStorage.getItem("nc_zones") || "null") || [
+  {id:"Z1", name:"Nyahururu Town", fee:200},
+  {id:"Z2", name:"Ol Kalou", fee:350},
+  {id:"Z3", name:"Nakuru", fee:500},
+  {id:"Z4", name:"Nairobi", fee:700}
+];
+
+var lowStockThreshold = parseInt(localStorage.getItem("nc_threshold") || "5");
+var currentUser = null;
+var currentRole = "consumer";
+var cart = [];
+var orders = JSON.parse(localStorage.getItem("nc_orders") || "[]");
+var users = JSON.parse(localStorage.getItem("nc_users") || "[]");
+var otcCart = [];
+var otcSelectedCustomer = null;
+var otcPayMethod = "mpesa";
+var otcPaymentConfirmed = false;
+var otcPendingOrder = null;
+var currentBlogPostId = null;
+
+function persist() {
+  localStorage.setItem("nc_products", JSON.stringify(products));
+  localStorage.setItem("nc_categories", JSON.stringify(categories));
+  localStorage.setItem("nc_blog", JSON.stringify(blogPosts));
+  localStorage.setItem("nc_zones", JSON.stringify(zones));
+  localStorage.setItem("nc_threshold", lowStockThreshold);
+}
+function el(id) { return document.getElementById(id); }
+function v(id) { var e = el(id); return e ? (e.value || "").trim() : ""; }
+function showAlert(e, msg) { e.textContent = msg; e.classList.remove("hidden"); }
+function money(n) { return "KSh " + n.toLocaleString(); }
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", isDark ? "light" : "dark");
+  el("theme-fab").textContent = isDark ? "🌙" : "☀️";
+  localStorage.setItem("nc_theme", isDark ? "light" : "dark");
+}
+
+function showPage(id) {
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove("active"); }
+  el("page-" + id).classList.add("active");
+  window.scrollTo(0, 0);
+  if (id === "shop") { renderFilterTabs(); renderShopProducts("all"); }
+  if (id === "home") { renderHomeProducts(); }
+  if (id === "blog") { renderBlogList(); }
+  if (id === "admin") { if (currentUser && currentUser.role === "admin") { renderAdmin(); } else { showPage("admin-login"); } }
+  if (id === "track") { renderTrackPage(); }
+  if (id === "checkout") { renderCheckout(); }
+}
+
+function updateNav() {
+  var isAdmin = currentUser && currentUser.role === "admin";
+  el("public-nav-links").style.display = isAdmin ? "none" : "flex";
+  el("admin-nav-links").style.display = isAdmin ? "flex" : "none";
+  el("site-footer").style.display = isAdmin ? "none" : "block";
+  if (currentUser && !isAdmin) {
+    el("auth-nav").style.display = "none";
+    el("user-nav").style.display = "flex";
+    el("user-name-nav").textContent = currentUser.fname;
+    el("user-avatar").textContent = currentUser.fname.charAt(0).toUpperCase();
+  } else if (!isAdmin) {
+    el("auth-nav").style.display = "flex";
+    el("user-nav").style.display = "none";
+  }
+  var total = 0;
+  for (var i = 0; i < cart.length; i++) { total += cart[i].qty; }
+  el("cart-badge").textContent = total;
+}
+
+function setRole(role, e) {
+  currentRole = role;
+  var tabs = document.querySelectorAll(".role-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  e.classList.add("active");
+  el("biz-field").style.display = role === "retailer" ? "" : "none";
+}
+
+function findUserByEmail(email) {
+  for (var i = 0; i < users.length; i++) { if (users[i].email === email) return users[i]; }
+  return null;
+}
+
+function doSignup() {
+  var fname = v("su-fname"), lname = v("su-lname"), email = v("su-email"), phone = v("su-phone"), town = v("su-town"), pw = v("su-password"), biz = v("su-biz");
+  var err = el("signup-error"), suc = el("signup-success");
+  err.classList.add("hidden"); suc.classList.add("hidden");
+  if (!fname || !lname || !email || !phone || !pw || !town) { showAlert(err, "Please fill in all required fields."); return; }
+  if (findUserByEmail(email)) { showAlert(err, "An account with this email already exists."); return; }
+  var user = {id:"U"+Date.now(), fname:fname, lname:lname, email:email, phone:phone, town:town, pw:pw, role:currentRole, biz:biz};
+  users.push(user);
+  localStorage.setItem("nc_users", JSON.stringify(users));
+  suc.textContent = "Account created! Signing you in...";
+  suc.classList.remove("hidden");
+  setTimeout(function () { currentUser = user; updateNav(); showPage("shop"); }, 1100);
+}
+
+function doLogin() {
+  var email = v("login-email"), pw = v("login-password");
+  var err = el("login-error"); err.classList.add("hidden");
+  var user = findUserByEmail(email);
+  if (!user || user.pw !== pw) { showAlert(err, "Invalid email or password."); return; }
+  currentUser = user; updateNav(); showPage("shop");
+}
+
+function doAdminLogin() {
+  var email = v("admin-email"), pw = v("admin-password");
+  var err = el("admin-login-error"); err.classList.add("hidden");
+  if (email === "admin@nyahururucables.co.ke" && pw === "admin2024") {
+    currentUser = {id:"ADMIN", fname:"Admin", lname:"", email:email, phone:"", role:"admin"};
+    updateNav(); showPage("admin");
+  } else {
+    showAlert(err, "Incorrect admin credentials.");
+  }
+}
+
+function logout() { currentUser = null; cart = []; updateNav(); showPage("home"); }
+
+function findProduct(id) {
+  for (var i = 0; i < products.length; i++) { if (products[i].id === id) return products[i]; }
+  return null;
+}
+function findCategory(id) {
+  for (var i = 0; i < categories.length; i++) { if (categories[i].id === id) return categories[i]; }
+  return null;
+}
+function findZone(id) {
+  for (var i = 0; i < zones.length; i++) { if (zones[i].id === id) return zones[i]; }
+  return null;
+}
+
+function stockPillHtml(p) {
+  if (p.category === "subscription") return "";
+  if (p.stock <= 0) return "<span class=\"stock-pill stock-out\">Out of Stock</span>";
+  if (p.stock <= lowStockThreshold) return "<span class=\"stock-pill stock-low\">Only " + p.stock + " left</span>";
+  return "";
+}
+
+function productCardHtml(p) {
+  var isSub = p.category === "subscription";
+  var outOfStock = !isSub && p.stock <= 0;
+  var btnHtml;
+  if (isSub) {
+    btnHtml = "<button class=\"view-details-btn\" onclick=\"viewSubscription('" + p.id + "')\">View Details</button>";
+  } else {
+    var disabledAttr = outOfStock ? "disabled" : "";
+    var btnText = outOfStock ? "Out of Stock" : "Add to Cart";
+    btnHtml = "<button class=\"add-to-cart\" " + disabledAttr + " onclick=\"addToCart('" + p.id + "')\">" + btnText + "</button>";
+  }
+  var unitLabel = isSub ? "/month" : "/unit";
+  var html = "";
+  html += "<div class=\"product-card\">";
+  html += "<div class=\"product-img\">" + p.icon + stockPillHtml(p) + "</div>";
+  html += "<div class=\"product-body\">";
+  html += "<div class=\"product-badge\">" + p.badge + "</div>";
+  html += "<div class=\"product-name\">" + p.name + "</div>";
+  html += "<div class=\"product-desc\">" + p.desc + "</div>";
+  html += "<div class=\"product-price\">" + money(p.price) + " <span>" + unitLabel + "</span></div>";
+  html += btnHtml;
+  html += "</div></div>";
+  return html;
+}
+
+function renderHomeProducts() {
+  var featuredIds = ["P1","P3","P4","P6","P8","P10"];
+  var list = [];
+  for (var i = 0; i < products.length; i++) {
+    if (featuredIds.indexOf(products[i].id) > -1) list.push(products[i]);
+  }
+  var html = "";
+  for (var j = 0; j < list.length; j++) { html += productCardHtml(list[j]); }
+  el("home-products").innerHTML = html;
+}
+
+function renderFilterTabs() {
+  var html = "<button class=\"role-tab active\" onclick=\"filterProducts('all',this)\">All Products</button>";
+  for (var i = 0; i < categories.length; i++) {
+    var c = categories[i];
+    html += "<button class=\"role-tab\" onclick=\"filterProducts('" + c.id + "',this)\">" + c.icon + " " + c.name + "</button>";
+  }
+  el("filter-tabs").innerHTML = html;
+}
+
+function renderShopProducts(cat) {
+  var list = [];
+  for (var i = 0; i < products.length; i++) {
+    if (cat === "all" || products[i].category === cat) list.push(products[i]);
+  }
+  if (!list.length) {
+    el("shop-products").innerHTML = "<p style=\"color:var(--text2);grid-column:1/-1\">No products in this category yet.</p>";
+    return;
+  }
+  var html = "";
+  for (var j = 0; j < list.length; j++) { html += productCardHtml(list[j]); }
+  el("shop-products").innerHTML = html;
+}
+
+function filterProducts(cat, btn) {
+  var tabs = document.querySelectorAll("#filter-tabs .role-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  btn.classList.add("active");
+  renderShopProducts(cat);
+}
+
+function viewSubscription(id) {
+  var p = findProduct(id);
+  el("sub-modal-title").textContent = p.name;
+  var channelsHtml = "";
+  var chans = p.channels || [];
+  for (var i = 0; i < chans.length; i++) { channelsHtml += "<li>" + chans[i] + "</li>"; }
+  if (!channelsHtml) channelsHtml = "<li>Channel list coming soon</li>";
+  var waText = encodeURIComponent("Hi, I would like to subscribe to the " + p.name + " (" + money(p.price) + "/month).");
+  var bodyHtml = "";
+  bodyHtml += "<div style=\"font-size:2.5rem;text-align:center;margin-bottom:.5rem\">" + p.icon + "</div>";
+  bodyHtml += "<div style=\"text-align:center;font-size:1.4rem;font-weight:700;color:var(--zuku-blue);margin-bottom:.25rem\">" + money(p.price) + "<span style=\"font-size:.85rem;font-weight:400;color:var(--text2)\">/month</span></div>";
+  bodyHtml += "<p style=\"text-align:center;font-size:.85rem;color:var(--text2);margin-bottom:1rem\">" + p.desc + "</p>";
+  bodyHtml += "<div style=\"font-weight:700;font-size:.88rem;color:var(--text);margin-bottom:.5rem\">Channels and Features Included:</div>";
+  bodyHtml += "<ul style=\"padding-left:1.2rem;font-size:.85rem;color:var(--text2);line-height:1.9\">" + channelsHtml + "</ul>";
+  bodyHtml += "<div class=\"divider\"></div>";
+  bodyHtml += "<div style=\"background:var(--surface2);border-radius:var(--radius);padding:.85rem;font-size:.83rem;color:var(--text2);text-align:center\">To subscribe to this package, contact us directly:<br>";
+  bodyHtml += "<a href=\"https://wa.me/254700000000?text=" + waText + "\" target=\"_blank\" class=\"btn btn-orange btn-sm\" style=\"margin-top:.6rem;display:inline-block\">Contact via WhatsApp</a></div>";
+  el("sub-modal-body").innerHTML = bodyHtml;
+  openModal("sub-modal");
+}
+
+function populateZoneSelects() {
+  var opts = "";
+  for (var i = 0; i < zones.length; i++) {
+    var z = zones[i];
+    opts += "<option value=\"" + z.id + "\">" + z.name + " - " + money(z.fee) + "</option>";
+  }
+  if (el("cart-zone-select")) el("cart-zone-select").innerHTML = opts;
+  if (el("co-zone")) el("co-zone").innerHTML = opts;
+}
+function getSelectedZoneFee(selectId) {
+  var sel = el(selectId);
+  var zoneId = sel ? sel.value : null;
+  var z = findZone(zoneId) || zones[0];
+  return z ? z.fee : 0;
+}
+
+function addToCart(id) {
+  if (!currentUser) { showPage("login"); return; }
+  var p = findProduct(id);
+  if (p.stock <= 0) return;
+  var ex = null;
+  for (var i = 0; i < cart.length; i++) { if (cart[i].id === id) ex = cart[i]; }
+  if (ex) { ex.qty++; } else {
+    var copy = {}; for (var k in p) { copy[k] = p[k]; } copy.qty = 1;
+    cart.push(copy);
+  }
+  updateNav(); populateZoneSelects(); renderCartPanel();
+  el("cart-overlay").classList.add("open");
+}
+
+function toggleCart() {
+  populateZoneSelects();
+  el("cart-overlay").classList.toggle("open");
+  if (el("cart-overlay").classList.contains("open")) renderCartPanel();
+}
+
+function renderCartPanel() {
+  var list = el("cart-items-list");
+  if (!cart.length) {
+    list.innerHTML = "<div class=\"cart-empty\">Your cart is empty.</div>";
+    el("cart-total-section").style.display = "none";
+    return;
+  }
+  var html = "";
+  for (var i = 0; i < cart.length; i++) {
+    var it = cart[i];
+    html += "<div class=\"cart-item\">";
+    html += "<div class=\"cart-item-icon\">" + it.icon + "</div>";
+    html += "<div class=\"cart-item-info\">";
+    html += "<div class=\"cart-item-name\">" + it.name + "</div>";
+    html += "<div class=\"cart-item-price\">" + money(it.price) + " each</div>";
+    html += "<div class=\"qty-ctrl\">";
+    html += "<button class=\"qty-btn\" onclick=\"changeQty('" + it.id + "',-1)\">-</button>";
+    html += "<span class=\"qty-val\">" + it.qty + "</span>";
+    html += "<button class=\"qty-btn\" onclick=\"changeQty('" + it.id + "',1)\">+</button>";
+    html += "</div></div>";
+    html += "<button class=\"remove-btn\" onclick=\"removeItem('" + it.id + "')\">✕</button>";
+    html += "</div>";
+  }
+  list.innerHTML = html;
+  var sub = 0; for (var j = 0; j < cart.length; j++) { sub += cart[j].price * cart[j].qty; }
+  var fee = getSelectedZoneFee("cart-zone-select");
+  el("cart-subtotal").textContent = money(sub);
+  el("cart-delivery-fee").textContent = money(fee);
+  el("cart-grand").textContent = money(sub + fee);
+  el("cart-total-section").style.display = "block";
+}
+
+function changeQty(id, d) {
+  var item = null;
+  for (var i = 0; i < cart.length; i++) { if (cart[i].id === id) item = cart[i]; }
+  if (!item) return;
+  var prod = findProduct(id);
+  if (d > 0 && prod && item.qty >= prod.stock) return;
+  item.qty += d;
+  if (item.qty <= 0) {
+    var newCart = [];
+    for (var j = 0; j < cart.length; j++) { if (cart[j].id !== id) newCart.push(cart[j]); }
+    cart = newCart;
+  }
+  updateNav(); renderCartPanel();
+}
+
+function removeItem(id) {
+  var newCart = [];
+  for (var i = 0; i < cart.length; i++) { if (cart[i].id !== id) newCart.push(cart[i]); }
+  cart = newCart;
+  updateNav(); renderCartPanel();
+}
+
+function goCheckout() {
+  if (!currentUser) { showPage("login"); return; }
+  el("cart-overlay").classList.remove("open");
+  showPage("checkout");
+}
+
+function renderCheckout() {
+  populateZoneSelects();
+  if (currentUser) {
+    el("co-name").value = currentUser.fname + " " + currentUser.lname;
+    el("co-phone").value = currentUser.phone || "";
+  }
+  el("co-zone").onchange = updateCheckoutTotals;
+  updateCheckoutTotals();
+  var html = "";
+  for (var i = 0; i < cart.length; i++) {
+    var it = cart[i];
+    html += "<div class=\"order-item\"><span>" + it.icon + " " + it.name + " x" + it.qty + "</span><span class=\"order-item-price\">" + money(it.price * it.qty) + "</span></div>";
+  }
+  el("checkout-items").innerHTML = html;
+}
+
+function updateCheckoutTotals() {
+  var sub = 0; for (var i = 0; i < cart.length; i++) { sub += cart[i].price * cart[i].qty; }
+  var fee = getSelectedZoneFee("co-zone");
+  el("co-subtotal").textContent = money(sub);
+  el("co-delivery").textContent = money(fee);
+  el("co-total").textContent = money(sub + fee);
+  el("mpesa-amount").textContent = money(sub + fee);
+}
+
+function placeCustomerOrder() {
+  var name = v("co-name"), phone = v("co-phone"), address = v("co-address"), notes = v("co-notes"), mpesaCode = v("co-mpesa-code");
+  var err = el("checkout-error"); err.classList.add("hidden");
+  if (!name || !phone || !address) { showAlert(err, "Please fill in name, phone, and delivery address."); return; }
+  if (!mpesaCode) { showAlert(err, "Please enter your M-Pesa confirmation code."); return; }
+  for (var i = 0; i < cart.length; i++) {
+    var item = cart[i];
+    var prod = findProduct(item.id);
+    if (prod && prod.category !== "subscription" && item.qty > prod.stock) {
+      showAlert(err, "Sorry, only " + prod.stock + " units of \"" + prod.name + "\" are available.");
+      return;
+    }
+  }
+  var sub = 0; for (var j = 0; j < cart.length; j++) { sub += cart[j].price * cart[j].qty; }
+  var fee = getSelectedZoneFee("co-zone");
+  var zoneSel = el("co-zone");
+  var zoneObj = findZone(zoneSel.value);
+  var zoneName = zoneObj ? zoneObj.name : "";
+  var orderId = "ORD-" + String(orders.length + 1).padStart(3, "0");
+  var stepNames = ["Order Placed","Payment Confirmed","Dispatched","Out for Delivery","Delivered"];
+  var timeline = [];
+  for (var k = 0; k < stepNames.length; k++) {
+    timeline.push({step:stepNames[k], done:(k===0), time:(k===0)?new Date().toLocaleString():null});
+  }
+  var order = {
+    id: orderId, source:"online", customer:name, phone:phone,
+    address: address + (zoneName ? " (" + zoneName + ")" : ""),
+    notes:notes, items:cart.slice(), paymentMethod:"M-Pesa", mpesa:mpesaCode,
+    total: sub+fee, subtotal:sub, deliveryFee:fee, status:"pending",
+    createdAt: new Date().toISOString(), userId: currentUser ? currentUser.id : null,
+    timeline: timeline
+  };
+  for (var m = 0; m < cart.length; m++) {
+    var p2 = findProduct(cart[m].id);
+    if (p2 && p2.category !== "subscription") p2.stock = Math.max(0, p2.stock - cart[m].qty);
+  }
+  persist();
+  orders.push(order);
+  localStorage.setItem("nc_orders", JSON.stringify(orders));
+  notifyAdmin(order);
+  cart = [];
+  updateNav();
+  el("confirmed-id").textContent = "Order ID: " + orderId;
+  el("confirmed-msg").textContent = "Order received! Admin has been notified via WhatsApp and will confirm your payment shortly.";
+  showPage("confirmed");
+}
+
+function notifyAdmin(order) {
+  var itemsTxt = "";
+  for (var i = 0; i < order.items.length; i++) {
+    itemsTxt += order.items[i].name + " x" + order.items[i].qty;
+    if (i < order.items.length - 1) itemsTxt += ", ";
+  }
+  var confirmedFlag = (order.status === "confirmed" || order.status === "completed") ? "CONFIRMED" : "Pending";
+  var msg = "NEW ORDER - " + order.id + "\n\n";
+  msg += "Customer: " + order.customer + "\n";
+  msg += "Phone: " + order.phone + "\n";
+  msg += "Address: " + order.address + "\n";
+  msg += "Items: " + itemsTxt + "\n";
+  msg += "Total: " + money(order.total) + "\n";
+  msg += "Payment: " + (order.paymentMethod || "M-Pesa") + " - " + confirmedFlag + "\n\n";
+  msg += "Please process delivery.";
+  var waUrl = "https://wa.me/254700000000?text=" + encodeURIComponent(msg);
+  var toast = el("wa-toast");
+  el("wa-toast-msg").innerHTML = "Order " + order.id + " alert ready!<br><a href=\"" + waUrl + "\" target=\"_blank\" style=\"color:#fff;text-decoration:underline;font-size:.78rem\">Open WhatsApp to send</a>";
+  toast.classList.add("show");
+  setTimeout(function () { toast.classList.remove("show"); }, 8000);
+}
+
+function renderTrackPage() {
+  var body = el("track-page-body");
+  if (!currentUser || currentUser.role === "admin") {
+    var html = "<div class=\"checkout-card\" style=\"text-align:center\">";
+    html += "<div style=\"font-weight:700;font-size:1.05rem;color:var(--zuku-blue);margin-bottom:.4rem\">Please log in to track your orders</div>";
+    html += "<p style=\"color:var(--text2);font-size:.85rem;margin-bottom:1rem\">Order tracking is only available to signed-in customers with an order on file.</p>";
+    html += "<button class=\"btn btn-orange\" onclick=\"showPage('login')\">Log In</button> ";
+    html += "<button class=\"btn btn-gray\" onclick=\"showPage('signup')\">Sign Up</button>";
+    html += "</div>";
+    body.innerHTML = html;
+    return;
+  }
+  var mine = [];
+  for (var i = 0; i < orders.length; i++) { if (orders[i].userId === currentUser.id) mine.push(orders[i]); }
+  if (!mine.length) {
+    var html2 = "<div class=\"checkout-card\" style=\"text-align:center\">";
+    html2 += "<div style=\"font-weight:700;font-size:1.05rem;color:var(--zuku-blue);margin-bottom:.4rem\">No orders yet</div>";
+    html2 += "<p style=\"color:var(--text2);font-size:.85rem;margin-bottom:1rem\">You have not placed any orders with us yet. Once you do, you will be able to track them right here.</p>";
+    html2 += "<button class=\"btn btn-orange\" onclick=\"showPage('shop')\">Browse Products</button>";
+    html2 += "</div>";
+    body.innerHTML = html2;
+    return;
+  }
+  var out = "<div class=\"section-title\" style=\"margin-bottom:.65rem;font-size:1.1rem\">My Orders</div>";
+  for (var j = 0; j < mine.length; j++) { out += renderTrackCardHtml(mine[j]); }
+  body.innerHTML = out;
+}
+
+function renderTrackCardHtml(o) {
+  var scMap = {pending:"status-pending", confirmed:"status-confirmed", shipped:"status-shipped", delivered:"status-delivered", cancelled:"status-cancelled", completed:"status-completed"};
+  var sc = scMap[o.status] || "status-pending";
+  var steps = o.timeline || [];
+  var lastDone = 0;
+  for (var i = 0; i < steps.length; i++) { if (steps[i].done) lastDone++; }
+  var itemsTxt = "";
+  for (var j = 0; j < o.items.length; j++) {
+    itemsTxt += o.items[j].icon + " " + o.items[j].name + " x" + o.items[j].qty;
+    if (j < o.items.length - 1) itemsTxt += " | ";
+  }
+  var tlHtml = "";
+  for (var k = 0; k < steps.length; k++) {
+    var s = steps[k];
+    var done = s.done;
+    var active = (k === lastDone && !done);
+    var dotContent = done ? "OK" : (k + 1);
+    tlHtml += "<div class=\"tl-step " + (done?"done":"") + " " + (active?"active":"") + "\">";
+    tlHtml += "<div class=\"tl-dot\">" + dotContent + "</div>";
+    tlHtml += "<div class=\"tl-info\"><div class=\"tl-label\">" + s.step + "</div><div class=\"tl-time\">" + (s.time || "Pending") + "</div></div>";
+    tlHtml += "</div>";
+  }
+  var html = "<div class=\"track-card\">";
+  html += "<div class=\"track-header\"><div><div style=\"font-weight:700;font-size:.95rem;color:var(--zuku-blue)\">" + o.id + "</div>";
+  html += "<div style=\"font-size:.75rem;color:var(--text2)\">" + o.customer + " - " + new Date(o.createdAt).toLocaleDateString() + "</div></div>";
+  html += "<span class=\"status-badge " + sc + "\">" + o.status + "</span></div>";
+  html += "<div style=\"font-size:.8rem;color:var(--text2);line-height:1.6;margin-bottom:.7rem\">" + itemsTxt + "</div>";
+  html += "<div style=\"font-weight:700;color:var(--zuku-blue);font-size:.87rem;margin-bottom:.9rem\">Total: " + money(o.total) + "</div>";
+  html += "<div class=\"timeline\">" + tlHtml + "</div>";
+  html += "</div>";
+  return html;
+}
+
+function findBlogPost(id) {
+  for (var i = 0; i < blogPosts.length; i++) { if (blogPosts[i].id === id) return blogPosts[i]; }
+  return null;
+}
+
+function renderBlogList() {
+  var sorted = blogPosts.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+  if (!sorted.length) { el("blog-list").innerHTML = "<p style=\"color:var(--text2)\">No posts yet.</p>"; return; }
+  var html = "";
+  for (var i = 0; i < sorted.length; i++) {
+    var p = sorted[i];
+    var firstLine = p.content.split("\n")[0];
+    var excerpt = firstLine.length > 100 ? firstLine.slice(0,100) + "..." : firstLine;
+    html += "<div class=\"blog-card\" onclick=\"openBlogPost('" + p.id + "')\">";
+    html += "<div class=\"blog-cover\">" + p.icon + "</div>";
+    html += "<div class=\"blog-body\">";
+    html += "<div class=\"blog-tag\">" + p.tag + "</div>";
+    html += "<div class=\"blog-title\">" + p.title + "</div>";
+    html += "<div class=\"blog-excerpt\">" + excerpt + "</div>";
+    html += "<div class=\"blog-meta\"><span>" + new Date(p.date).toLocaleDateString() + "</span><span>" + p.likes.length + " likes, " + p.comments.length + " comments</span></div>";
+    html += "</div></div>";
+  }
+  el("blog-list").innerHTML = html;
+}
+
+function openBlogPost(id) { currentBlogPostId = id; renderBlogPostFull(); showPage("blog-post"); }
+
+function renderBlogPostFull() {
+  var p = findBlogPost(currentBlogPostId);
+  if (!p) return;
+  var liked = currentUser && p.likes.indexOf(currentUser.id) > -1;
+  var canInteract = currentUser && currentUser.role !== "admin";
+  var commentsHtml = "";
+  for (var i = 0; i < p.comments.length; i++) {
+    var c = p.comments[i];
+    commentsHtml += "<div class=\"comment-box\"><div class=\"comment-author\">" + c.author + "</div><div class=\"comment-text\">" + c.text + "</div><div class=\"comment-time\">" + new Date(c.date).toLocaleString() + "</div></div>";
+  }
+  if (!commentsHtml) commentsHtml = "<p style=\"color:var(--text3);font-size:.84rem\">No comments yet. Be the first!</p>";
+  var interactSection;
+  if (canInteract) {
+    interactSection = "<div class=\"field\" style=\"margin-bottom:1rem\"><textarea id=\"new-comment-text\" rows=\"2\" placeholder=\"Write a comment\"></textarea><button class=\"btn btn-blue btn-sm\" style=\"margin-top:.5rem\" onclick=\"addComment('" + p.id + "')\">Post Comment</button></div>";
+  } else if (currentUser) {
+    interactSection = "<div class=\"alert alert-info\" style=\"font-size:.82rem\">Admins cannot post comments.</div>";
+  } else {
+    interactSection = "<div class=\"alert alert-info\" style=\"font-size:.82rem\">Please <a onclick=\"showPage('login')\" style=\"text-decoration:underline;cursor:pointer\">log in</a> to comment and like posts.</div>";
+  }
+  var html = "<div class=\"blog-full-card\">";
+  html += "<div class=\"blog-tag\">" + p.tag + "</div>";
+  html += "<h2 style=\"font-size:1.4rem;font-weight:700;color:var(--zuku-blue);margin:.5rem 0 .25rem\">" + p.title + "</h2>";
+  html += "<div style=\"font-size:.78rem;color:var(--text3);margin-bottom:1.25rem\">By " + p.author + " - " + new Date(p.date).toLocaleDateString() + "</div>";
+  html += "<div style=\"font-size:3rem;text-align:center;margin-bottom:1rem\">" + p.icon + "</div>";
+  html += "<div style=\"font-size:.92rem;color:var(--text);line-height:1.8;white-space:pre-line;margin-bottom:1.5rem\">" + p.content + "</div>";
+  html += "<div style=\"display:flex;align-items:center;gap:.75rem;padding-top:1rem;border-top:1px solid var(--border)\">";
+  html += "<button class=\"like-btn " + (liked?"liked":"") + "\" onclick=\"toggleLike('" + p.id + "')\" " + (!currentUser?"disabled":"") + ">" + p.likes.length + " " + (liked?"Liked":"Like") + "</button>";
+  html += "<span style=\"font-size:.82rem;color:var(--text2)\">" + p.comments.length + " comments</span>";
+  html += "</div><div class=\"divider\"></div><div style=\"font-weight:700;font-size:.9rem;margin-bottom:.75rem;color:var(--text)\">Comments</div>";
+  html += interactSection;
+  html += "<div id=\"comments-list\">" + commentsHtml + "</div></div>";
+  el("blog-post-content").innerHTML = html;
+}
+
+function toggleLike(postId) {
+  if (!currentUser) { showPage("login"); return; }
+  var p = findBlogPost(postId);
+  var idx = p.likes.indexOf(currentUser.id);
+  if (idx > -1) { p.likes.splice(idx, 1); } else { p.likes.push(currentUser.id); }
+  persist(); renderBlogPostFull();
+}
+
+function addComment(postId) {
+  if (!currentUser) return;
+  var text = v("new-comment-text");
+  if (!text) return;
+  var p = findBlogPost(postId);
+  p.comments.push({author: currentUser.fname + " " + currentUser.lname, text:text, date:new Date().toISOString()});
+  persist(); renderBlogPostFull();
+}
+
+function openModal(id) { el(id).classList.add("open"); }
+function closeModal(id) { el(id).classList.remove("open"); }
+
+function showAdminTab(tab, btn) {
+  var tabs = document.querySelectorAll(".admin-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  btn.classList.add("active");
+  var panels = document.querySelectorAll(".admin-panel");
+  for (var j = 0; j < panels.length; j++) { panels[j].classList.remove("active"); }
+  el("admin-tab-" + tab).classList.add("active");
+  if (tab === "overview") renderAdmin();
+  if (tab === "orders") renderAdminTable();
+  if (tab === "otc") initOtc();
+  if (tab === "inventory") renderInventory();
+  if (tab === "products") renderAdminProducts();
+  if (tab === "categories") renderCategories();
+  if (tab === "zones") renderZones();
+  if (tab === "blogadmin") renderAdminBlog();
+}
+
+function renderAdmin() {
+  if (!currentUser || currentUser.role !== "admin") { showPage("admin-login"); return; }
+  var total = orders.length;
+  var pending = 0, delivered = 0, revenue = 0, otcCount = 0, lowStockCount = 0;
+  for (var i = 0; i < orders.length; i++) {
+    var o = orders[i];
+    if (o.status === "pending") pending++;
+    if (o.status === "delivered" || o.status === "completed") delivered++;
+    if (o.status !== "cancelled") revenue += o.total;
+    if (o.source === "otc") otcCount++;
+  }
+  for (var j = 0; j < products.length; j++) {
+    var p = products[j];
+    if (p.category !== "subscription" && p.stock <= lowStockThreshold) lowStockCount++;
+  }
+  var statsHtml = "";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\">" + total + "</div><div class=\"admin-stat-label\">Total Orders</div></div>";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\" style=\"color:#856404\">" + pending + "</div><div class=\"admin-stat-label\">Pending</div></div>";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\" style=\"color:#155724\">" + delivered + "</div><div class=\"admin-stat-label\">Delivered/Completed</div></div>";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\">" + money(revenue) + "</div><div class=\"admin-stat-label\">Revenue</div></div>";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\" style=\"color:" + (lowStockCount?"#D45F00":"inherit") + "\">" + lowStockCount + "</div><div class=\"admin-stat-label\">Low Stock Items</div></div>";
+  statsHtml += "<div class=\"admin-stat\"><div class=\"admin-stat-num\">" + otcCount + "</div><div class=\"admin-stat-label\">Counter Sales</div></div>";
+  el("admin-stats").innerHTML = statsHtml;
+
+  var lowHtml = "";
+  for (var k = 0; k < products.length; k++) {
+    var p2 = products[k];
+    if (p2.category !== "subscription" && p2.stock <= lowStockThreshold) {
+      var badgeCls = p2.stock <= 0 ? "status-cancelled" : "status-pending";
+      var badgeTxt = p2.stock <= 0 ? "Out of Stock" : (p2.stock + " left");
+      lowHtml += "<div class=\"inv-row\" style=\"grid-template-columns:auto 1fr auto\"><div class=\"inv-icon\">" + p2.icon + "</div><div><b>" + p2.name + "</b></div><span class=\"status-badge " + badgeCls + "\">" + badgeTxt + "</span></div>";
+    }
+  }
+  if (!lowHtml) lowHtml = "<p style=\"color:var(--text2);font-size:.85rem\">All products are well stocked.</p>";
+  el("low-stock-card").innerHTML = "<h3>Low Stock Alerts</h3>" + lowHtml;
+  renderAdminTable();
+}
+
+var STATUS_STEPS = {
+  pending: [true,false,false,false,false],
+  confirmed: [true,true,false,false,false],
+  shipped: [true,true,true,false,false],
+  delivered: [true,true,true,true,true],
+  cancelled: [true,false,false,false,false],
+  completed: [true,true,true,true,true]
+};
+var SNAMES = ["Order Placed","Payment Confirmed","Dispatched","Out for Delivery","Delivered"];
+
+function renderAdminTable() {
+  var tbody = el("admin-orders-body");
+  if (!orders.length) {
+    tbody.innerHTML = "<tr><td colspan=\"10\" style=\"text-align:center;color:var(--text2);padding:2rem\">No orders yet.</td></tr>";
+    return;
+  }
+  var rev = orders.slice().reverse();
+  var html = "";
+  for (var i = 0; i < rev.length; i++) {
+    var o = rev[i];
+    var itemsTxt = "";
+    for (var j = 0; j < o.items.length; j++) {
+      itemsTxt += (o.items[j].icon || "") + " " + o.items[j].name + " x" + o.items[j].qty;
+      if (j < o.items.length - 1) itemsTxt += "<br>";
+    }
+    var sourceLabel = o.source === "otc" ? "Counter" : "Online";
+    html += "<tr>";
+    html += "<td><b>" + o.id + "</b></td>";
+    html += "<td>" + sourceLabel + "</td>";
+    html += "<td>" + o.customer + "</td>";
+    html += "<td>" + o.phone + "</td>";
+    html += "<td style=\"font-size:.76rem;max-width:120px\">" + o.address + (o.notes ? "<br><span style=\"color:var(--text2)\">" + o.notes + "</span>" : "") + "</td>";
+    html += "<td style=\"font-size:.76rem\">" + itemsTxt + "</td>";
+    html += "<td><b>" + money(o.total) + "</b></td>";
+    html += "<td style=\"font-size:.76rem;color:var(--text2)\">" + (o.paymentMethod || "M-Pesa") + "</td>";
+    html += "<td><span class=\"status-badge status-" + o.status + "\">" + o.status + "</span></td>";
+    html += "<td><select class=\"status-sel\" onchange=\"updateStatus('" + o.id + "',this.value)\">";
+    var statusOpts = ["pending","confirmed","shipped","delivered","completed","cancelled"];
+    for (var s = 0; s < statusOpts.length; s++) {
+      var st = statusOpts[s];
+      var label = st.charAt(0).toUpperCase() + st.slice(1);
+      html += "<option value=\"" + st + "\" " + (o.status===st?"selected":"") + ">" + label + "</option>";
+    }
+    html += "</select></td></tr>";
+  }
+  tbody.innerHTML = html;
+}
+
+function updateStatus(id, status) {
+  var o = null;
+  for (var i = 0; i < orders.length; i++) { if (orders[i].id === id) o = orders[i]; }
+  if (!o) return;
+  o.status = status;
+  var bools = STATUS_STEPS[status] || STATUS_STEPS.pending;
+  var newTimeline = [];
+  for (var j = 0; j < SNAMES.length; j++) {
+    var prevTime = (o.timeline && o.timeline[j]) ? o.timeline[j].time : null;
+    newTimeline.push({step:SNAMES[j], done:bools[j], time: bools[j] ? (prevTime || new Date().toLocaleString()) : null});
+  }
+  o.timeline = newTimeline;
+  localStorage.setItem("nc_orders", JSON.stringify(orders));
+  renderAdmin();
+}
+
+function initOtc() {
+  otcCart = [];
+  otcSelectedCustomer = null;
+  otcPayMethod = "mpesa";
+  otcPaymentConfirmed = false;
+  otcPendingOrder = null;
+  el("otc-walkin-name").value = "";
+  el("otc-walkin-phone").value = "";
+  el("otc-mpesa-code").value = "";
+  el("otc-selected-customer").innerHTML = "";
+  el("otc-error").classList.add("hidden");
+  el("otc-complete-section").classList.add("hidden");
+  var tabs = document.querySelectorAll(".pay-method-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  if (tabs[0]) tabs[0].classList.add("active");
+  el("otc-mpesa-code-field").style.display = "block";
+  renderOtcFilterTabs();
+  renderOtcProducts("all");
+  renderOtcCart();
+}
+
+function renderOtcFilterTabs() {
+  var html = "<button class=\"role-tab active\" onclick=\"filterOtcProducts('all',this)\">All</button>";
+  for (var i = 0; i < categories.length; i++) {
+    var c = categories[i];
+    if (c.id === "subscription") continue;
+    html += "<button class=\"role-tab\" onclick=\"filterOtcProducts('" + c.id + "',this)\">" + c.icon + " " + c.name + "</button>";
+  }
+  el("otc-filter-tabs").innerHTML = html;
+}
+
+function filterOtcProducts(cat, btn) {
+  var tabs = document.querySelectorAll("#otc-filter-tabs .role-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  btn.classList.add("active");
+  renderOtcProducts(cat);
+}
+
+function findOtcCartItem(id) {
+  for (var i = 0; i < otcCart.length; i++) { if (otcCart[i].id === id) return otcCart[i]; }
+  return null;
+}
+
+function renderOtcProducts(cat) {
+  var sellable = [];
+  for (var i = 0; i < products.length; i++) { if (products[i].category !== "subscription") sellable.push(products[i]); }
+  var list = [];
+  for (var j = 0; j < sellable.length; j++) { if (cat === "all" || sellable[j].category === cat) list.push(sellable[j]); }
+  var html = "";
+  for (var k = 0; k < list.length; k++) {
+    var p = list[k];
+    var inCart = findOtcCartItem(p.id);
+    var out = p.stock <= 0;
+    var clickAttr = out ? "" : ("onclick=\"addToOtcCart('" + p.id + "')\"");
+    var stockTxt = out ? "Out of stock" : ("Stock: " + p.stock + (inCart ? (" - In sale: " + inCart.qty) : ""));
+    html += "<div class=\"product-card selectable " + (inCart?"selected":"") + "\" " + clickAttr + ">";
+    html += "<div class=\"product-img\">" + p.icon + stockPillHtml(p) + "</div>";
+    html += "<div class=\"product-body\"><div class=\"product-name\">" + p.name + "</div><div class=\"product-price\">" + money(p.price) + "</div>";
+    html += "<div style=\"font-size:.75rem;color:var(--text2)\">" + stockTxt + "</div></div></div>";
+  }
+  el("otc-products-grid").innerHTML = html;
+}
+
+function addToOtcCart(id) {
+  var p = findProduct(id);
+  if (!p || p.stock <= 0) return;
+  var ex = findOtcCartItem(id);
+  if (ex) {
+    if (ex.qty < p.stock) ex.qty++;
+  } else {
+    var copy = {}; for (var k in p) { copy[k] = p[k]; } copy.qty = 1;
+    otcCart.push(copy);
+  }
+  renderOtcProducts("all");
+  renderOtcCart();
+}
+
+function renderOtcCart() {
+  if (!otcCart.length) {
+    el("otc-cart-list").innerHTML = "<div class=\"cart-empty\">No products selected yet.</div>";
+    el("otc-total").textContent = money(0);
+    return;
+  }
+  var html = "";
+  for (var i = 0; i < otcCart.length; i++) {
+    var it = otcCart[i];
+    html += "<div class=\"cart-item\">";
+    html += "<div class=\"cart-item-icon\">" + it.icon + "</div>";
+    html += "<div class=\"cart-item-info\"><div class=\"cart-item-name\">" + it.name + "</div><div class=\"cart-item-price\">" + money(it.price) + " each</div>";
+    html += "<div class=\"qty-ctrl\"><button class=\"qty-btn\" onclick=\"changeOtcQty('" + it.id + "',-1)\">-</button><span class=\"qty-val\">" + it.qty + "</span><button class=\"qty-btn\" onclick=\"changeOtcQty('" + it.id + "',1)\">+</button></div>";
+    html += "</div><button class=\"remove-btn\" onclick=\"removeOtcItem('" + it.id + "')\">✕</button></div>";
+  }
+  el("otc-cart-list").innerHTML = html;
+  var total = 0; for (var j = 0; j < otcCart.length; j++) { total += otcCart[j].price * otcCart[j].qty; }
+  el("otc-total").textContent = money(total);
+}
+
+function changeOtcQty(id, d) {
+  var item = findOtcCartItem(id);
+  if (!item) return;
+  var prod = findProduct(id);
+  if (d > 0 && prod && item.qty >= prod.stock) return;
+  item.qty += d;
+  if (item.qty <= 0) {
+    var newCart = [];
+    for (var i = 0; i < otcCart.length; i++) { if (otcCart[i].id !== id) newCart.push(otcCart[i]); }
+    otcCart = newCart;
+  }
+  renderOtcProducts("all");
+  renderOtcCart();
+}
+
+function removeOtcItem(id) {
+  var newCart = [];
+  for (var i = 0; i < otcCart.length; i++) { if (otcCart[i].id !== id) newCart.push(otcCart[i]); }
+  otcCart = newCart;
+  renderOtcProducts("all");
+  renderOtcCart();
+}
+
+function searchOtcCustomer(q) {
+  var box = el("otc-search-results");
+  if (!q || !q.trim()) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  var qLower = q.toLowerCase();
+  var matches = [];
+  for (var i = 0; i < users.length; i++) {
+    var u = users[i];
+    if (u.role === "admin") continue;
+    var fullName = (u.fname + " " + u.lname).toLowerCase();
+    if (fullName.indexOf(qLower) > -1 || (u.phone && u.phone.indexOf(q) > -1)) matches.push(u);
+  }
+  if (!matches.length) {
+    box.classList.remove("hidden");
+    box.innerHTML = "<div class=\"otc-cust-row\" style=\"color:var(--text3)\">No matching customers found.</div>";
+    return;
+  }
+  box.classList.remove("hidden");
+  var html = "";
+  for (var j = 0; j < matches.length; j++) {
+    var m = matches[j];
+    html += "<div class=\"otc-cust-row\" onclick=\"selectOtcCustomer('" + m.id + "')\">" + m.fname + " " + m.lname + " - " + m.phone + "</div>";
+  }
+  box.innerHTML = html;
+}
+
+function selectOtcCustomer(id) {
+  var found = null;
+  for (var i = 0; i < users.length; i++) { if (users[i].id === id) found = users[i]; }
+  otcSelectedCustomer = found;
+  el("otc-search-results").classList.add("hidden");
+  el("otc-cust-search").value = "";
+  if (found) {
+    el("otc-selected-customer").innerHTML = "<div class=\"selected-customer-box\">Selected: <b>" + found.fname + " " + found.lname + "</b> (" + found.phone + ") <button class=\"btn-icon\" style=\"margin-left:.5rem\" onclick=\"clearOtcCustomer()\">✕</button></div>";
+  }
+}
+
+function clearOtcCustomer() { otcSelectedCustomer = null; el("otc-selected-customer").innerHTML = ""; }
+
+function setOtcPayMethod(method, btn) {
+  otcPayMethod = method;
+  var tabs = document.querySelectorAll(".pay-method-tab");
+  for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove("active"); }
+  btn.classList.add("active");
+  el("otc-mpesa-code-field").style.display = method === "mpesa" ? "block" : "none";
+  el("otc-complete-section").classList.add("hidden");
+  otcPaymentConfirmed = false;
+}
+
+function processOtcPayment() {
+  var err = el("otc-error"); err.classList.add("hidden");
+  if (!otcCart.length) { showAlert(err, "Please select at least one product."); return; }
+  var custName = otcSelectedCustomer ? (otcSelectedCustomer.fname + " " + otcSelectedCustomer.lname) : v("otc-walkin-name");
+  var custPhone = otcSelectedCustomer ? otcSelectedCustomer.phone : v("otc-walkin-phone");
+  if (!custName || !custPhone) { showAlert(err, "Please select a registered customer or enter walk-in name and phone."); return; }
+  for (var i = 0; i < otcCart.length; i++) {
+    var item = otcCart[i];
+    var prod = findProduct(item.id);
+    if (prod && item.qty > prod.stock) { showAlert(err, "Only " + prod.stock + " units of \"" + prod.name + "\" available."); return; }
+  }
+  var total = 0; for (var j = 0; j < otcCart.length; j++) { total += otcCart[j].price * otcCart[j].qty; }
+  var mpesaCode = "";
+  if (otcPayMethod === "mpesa") {
+    mpesaCode = v("otc-mpesa-code");
+    if (!mpesaCode) { showAlert(err, "Please enter the M-Pesa confirmation code."); return; }
+  }
+  otcPendingOrder = {customer:custName, phone:custPhone, total:total, items:otcCart.slice(), paymentMethod:otcPayMethod, mpesaCode:mpesaCode};
+  otcPaymentConfirmed = true;
+  el("otc-complete-section").classList.remove("hidden");
+}
+
+function completeOtcSale() {
+  if (!otcPaymentConfirmed || !otcPendingOrder) return;
+  var o = otcPendingOrder;
+  var orderId = "ORD-" + String(orders.length + 1).padStart(3, "0");
+  var paymentLabel = o.paymentMethod === "mpesa" ? "M-Pesa" : (o.paymentMethod === "cash" ? "Cash" : "Card");
+  var timeline = [];
+  for (var k = 0; k < SNAMES.length; k++) { timeline.push({step:SNAMES[k], done:true, time:new Date().toLocaleString()}); }
+  var order = {
+    id: orderId, source:"otc", customer:o.customer, phone:o.phone,
+    address: "Over-the-Counter (In-Store)", notes:"", items:o.items,
+    paymentMethod: paymentLabel, mpesa: o.paymentMethod === "mpesa" ? o.mpesaCode : "-",
+    total: o.total, subtotal:o.total, deliveryFee:0, status:"completed",
+    createdAt: new Date().toISOString(), userId: otcSelectedCustomer ? otcSelectedCustomer.id : null,
+    timeline: timeline
+  };
+  for (var m = 0; m < o.items.length; m++) {
+    var p = findProduct(o.items[m].id);
+    if (p) p.stock = Math.max(0, p.stock - o.items[m].qty);
+  }
+  persist();
+  orders.push(order);
+  localStorage.setItem("nc_orders", JSON.stringify(orders));
+  alert("Sale " + orderId + " completed successfully.");
+  initOtc();
+  renderAdmin();
+}
+
+function updateThreshold(val) {
+  lowStockThreshold = parseInt(val) || 0;
+  persist();
+  renderInventory();
+}
+
+function renderInventory() {
+  el("low-stock-threshold").value = lowStockThreshold;
+  var stockable = [];
+  for (var i = 0; i < products.length; i++) { if (products[i].category !== "subscription") stockable.push(products[i]); }
+  var html = "";
+  for (var j = 0; j < stockable.length; j++) {
+    var p = stockable[j];
+    var badge;
+    if (p.stock <= 0) badge = "<span class=\"status-badge status-cancelled\">Out of Stock</span>";
+    else if (p.stock <= lowStockThreshold) badge = "<span class=\"status-badge status-pending\">Low Stock</span>";
+    else badge = "<span class=\"status-badge status-delivered\">In Stock</span>";
+    var cat = findCategory(p.category);
+    var catName = cat ? cat.name : p.category;
+    html += "<div class=\"inv-row\"><div class=\"inv-icon\">" + p.icon + "</div><div><b>" + p.name + "</b><div style=\"font-size:.74rem;color:var(--text2)\">" + catName + "</div></div>";
+    html += "<input type=\"number\" class=\"stock-input\" value=\"" + p.stock + "\" min=\"0\" onchange=\"setStock('" + p.id + "',this.value)\">";
+    html += badge;
+    html += "<button class=\"btn-icon\" onclick=\"adjustStock('" + p.id + "',1)\">+</button></div>";
+  }
+  el("inventory-list").innerHTML = html;
+}
+
+function setStock(id, val) {
+  var p = findProduct(id);
+  if (p) { p.stock = Math.max(0, parseInt(val) || 0); persist(); renderInventory(); }
+}
+function adjustStock(id, delta) {
+  var p = findProduct(id);
+  if (p) { p.stock = Math.max(0, p.stock + delta); persist(); renderInventory(); }
+}
+
+function renderAdminProducts() {
+  var html = "";
+  for (var i = 0; i < products.length; i++) {
+    var p = products[i];
+    var cat = findCategory(p.category);
+    var catName = cat ? cat.name : p.category;
+    var stockTxt = p.category !== "subscription" ? (" - Stock: " + p.stock) : "";
+    html += "<div class=\"inv-row\" style=\"grid-template-columns:auto 1fr auto auto auto\">";
+    html += "<div class=\"inv-icon\">" + p.icon + "</div>";
+    html += "<div><b>" + p.name + "</b><div style=\"font-size:.74rem;color:var(--text2)\">" + catName + " - " + money(p.price) + stockTxt + "</div></div>";
+    html += "<span class=\"product-badge\" style=\"margin:0\">" + p.badge + "</span>";
+    html += "<button class=\"btn-icon\" onclick=\"openProductModal('" + p.id + "')\">Edit</button>";
+    html += "<button class=\"btn-icon\" onclick=\"deleteProduct('" + p.id + "')\">Del</button>";
+    html += "</div>";
+  }
+  el("admin-products-list").innerHTML = html;
+}
+
+function populateCategorySelect() {
+  var html = "";
+  for (var i = 0; i < categories.length; i++) {
+    var c = categories[i];
+    html += "<option value=\"" + c.id + "\">" + c.icon + " " + c.name + "</option>";
+  }
+  el("pm-category").innerHTML = html;
+}
+
+function renderEmojiGrid() {
+  var html = "";
+  for (var i = 0; i < EMOJI_LIB.length; i++) {
+    var e = EMOJI_LIB[i];
+    html += "<button type=\"button\" class=\"emoji-opt\" onclick=\"pickEmoji(this.textContent)\">" + e + "</button>";
+  }
+  el("emoji-grid").innerHTML = html;
+}
+
+function pickEmoji(e) {
+  el("pm-icon").value = e;
+  var opts = document.querySelectorAll(".emoji-opt");
+  for (var i = 0; i < opts.length; i++) {
+    if (opts[i].textContent === e) { opts[i].classList.add("selected"); } else { opts[i].classList.remove("selected"); }
+  }
+}
+
+function openProductModal(id) {
+  populateCategorySelect();
+  renderEmojiGrid();
+  if (id) {
+    var p = findProduct(id);
+    el("product-modal-title").textContent = "Edit Product";
+    el("pm-id").value = p.id;
+    el("pm-name").value = p.name;
+    el("pm-category").value = p.category;
+    el("pm-icon").value = p.icon || "";
+    el("pm-price").value = p.price;
+    el("pm-badge").value = p.badge;
+    el("pm-stock").value = p.stock || 0;
+    el("pm-desc").value = p.desc;
+    el("pm-channels").value = (p.channels || []).join("\n");
+  } else {
+    el("product-modal-title").textContent = "Add Product";
+    el("pm-id").value = "";
+    var fields = ["pm-name","pm-icon","pm-price","pm-badge","pm-stock","pm-desc","pm-channels"];
+    for (var i = 0; i < fields.length; i++) { el(fields[i]).value = ""; }
+  }
+  el("product-modal-error").classList.add("hidden");
+  togglePmFields();
+  el("pm-category").onchange = togglePmFields;
+  openModal("product-modal");
+}
+
+function togglePmFields() {
+  var isSub = el("pm-category").value === "subscription";
+  el("pm-stock-field").style.display = isSub ? "none" : "block";
+  el("pm-channels-field").style.display = isSub ? "block" : "none";
+}
+
+function saveProduct() {
+  var id = v("pm-id"), name = v("pm-name"), category = v("pm-category"), icon = v("pm-icon") || "📦",
+      price = parseFloat(v("pm-price")), badge = v("pm-badge") || "Product", stock = parseInt(v("pm-stock")) || 0, desc = v("pm-desc");
+  var channelLines = v("pm-channels").split("\n");
+  var channels = [];
+  for (var i = 0; i < channelLines.length; i++) { var t = channelLines[i].trim(); if (t) channels.push(t); }
+  var err = el("product-modal-error"); err.classList.add("hidden");
+  if (!name || !category || !price) { showAlert(err, "Please fill in name, category, and price."); return; }
+  if (id) {
+    var p = findProduct(id);
+    p.name = name; p.category = category; p.icon = icon; p.price = price; p.badge = badge; p.desc = desc;
+    p.stock = category === "subscription" ? 999 : stock;
+    p.channels = category === "subscription" ? channels : p.channels;
+  } else {
+    products.push({id:"P"+Date.now(), name:name, category:category, icon:icon, price:price, badge:badge, desc:desc, stock: category==="subscription"?999:stock, channels: category==="subscription"?channels:[]});
+  }
+  persist();
+  closeModal("product-modal");
+  renderAdminProducts();
+}
+
+function deleteProduct(id) {
+  if (!confirm("Delete this product? This cannot be undone.")) return;
+  var newList = [];
+  for (var i = 0; i < products.length; i++) { if (products[i].id !== id) newList.push(products[i]); }
+  products = newList;
+  persist();
+  renderAdminProducts();
+}
+
+function renderCategories() {
+  var html = "";
+  for (var i = 0; i < categories.length; i++) {
+    var c = categories[i];
+    var count = 0;
+    for (var j = 0; j < products.length; j++) { if (products[j].category === c.id) count++; }
+    html += "<span class=\"cat-chip\"><span class=\"cat-chip-icon\">" + c.icon + "</span>" + c.name + " (" + count + ")<button onclick=\"deleteCategory('" + c.id + "')\">✕</button></span>";
+  }
+  el("categories-list").innerHTML = html;
+}
+
+function addCategory() {
+  var name = v("new-cat-name"), icon = v("new-cat-icon") || "🗂️";
+  if (!name) return;
+  var id = name.toLowerCase().replace(/\s+/g, "-");
+  if (findCategory(id)) { alert("A category with this name already exists."); return; }
+  categories.push({id:id, name:name, icon:icon});
+  persist();
+  el("new-cat-name").value = "";
+  el("new-cat-icon").value = "";
+  renderCategories();
+}
+
+function deleteCategory(id) {
+  var inUse = false;
+  for (var i = 0; i < products.length; i++) { if (products[i].category === id) inUse = true; }
+  if (inUse) { alert("Cannot delete, this category has products assigned to it."); return; }
+  if (!confirm("Delete this category?")) return;
+  var newList = [];
+  for (var j = 0; j < categories.length; j++) { if (categories[j].id !== id) newList.push(categories[j]); }
+  categories = newList;
+  persist();
+  renderCategories();
+}
+
+function renderZones() {
+  if (!zones.length) { el("zones-list").innerHTML = "<p style=\"color:var(--text2)\">No delivery zones yet.</p>"; return; }
+  var html = "";
+  for (var i = 0; i < zones.length; i++) {
+    var z = zones[i];
+    html += "<div class=\"zone-row\"><div><b>" + z.name + "</b></div>";
+    html += "<input type=\"number\" class=\"stock-input\" style=\"width:100px\" value=\"" + z.fee + "\" onchange=\"updateZoneFee('" + z.id + "',this.value)\">";
+    html += "<span style=\"font-size:.78rem;color:var(--text2)\">KSh</span>";
+    html += "<button class=\"btn-icon\" onclick=\"deleteZone('" + z.id + "')\">Del</button></div>";
+  }
+  el("zones-list").innerHTML = html;
+}
+
+function addZone() {
+  var name = v("new-zone-name"), fee = parseFloat(v("new-zone-fee"));
+  if (!name || isNaN(fee)) { alert("Please enter both a zone name and a delivery fee."); return; }
+  zones.push({id:"Z"+Date.now(), name:name, fee:fee});
+  persist();
+  el("new-zone-name").value = "";
+  el("new-zone-fee").value = "";
+  renderZones();
+}
+
+function updateZoneFee(id, val) {
+  var z = findZone(id);
+  if (z) { z.fee = parseFloat(val) || 0; persist(); renderZones(); }
+}
+
+function deleteZone(id) {
+  if (zones.length <= 1) { alert("You must keep at least one delivery zone."); return; }
+  if (!confirm("Delete this delivery zone?")) return;
+  var newList = [];
+  for (var i = 0; i < zones.length; i++) { if (zones[i].id !== id) newList.push(zones[i]); }
+  zones = newList;
+  persist();
+  renderZones();
+}
+
+function renderAdminBlog() {
+  var sorted = blogPosts.slice().sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+  if (!sorted.length) { el("admin-blog-list").innerHTML = "<p style=\"color:var(--text2)\">No posts yet.</p>"; return; }
+  var html = "";
+  for (var i = 0; i < sorted.length; i++) {
+    var p = sorted[i];
+    html += "<div class=\"inv-row\" style=\"grid-template-columns:auto 1fr auto auto auto\">";
+    html += "<div class=\"inv-icon\">" + p.icon + "</div>";
+    html += "<div><b>" + p.title + "</b><div style=\"font-size:.74rem;color:var(--text2)\">" + p.tag + " - " + new Date(p.date).toLocaleDateString() + " - " + p.likes.length + " likes, " + p.comments.length + " comments</div></div>";
+    html += "<span class=\"blog-tag\" style=\"margin:0\">" + p.tag + "</span>";
+    html += "<button class=\"btn-icon\" onclick=\"openBlogModal('" + p.id + "')\">Edit</button>";
+    html += "<button class=\"btn-icon\" onclick=\"deleteBlogPost('" + p.id + "')\">Del</button>";
+    html += "</div>";
+  }
+  el("admin-blog-list").innerHTML = html;
+}
+
+function openBlogModal(id) {
+  if (id) {
+    var p = findBlogPost(id);
+    el("blog-modal-title").textContent = "Edit Post";
+    el("bm-id").value = p.id;
+    el("bm-title").value = p.title;
+    el("bm-tag").value = p.tag;
+    el("bm-icon").value = p.icon;
+    el("bm-content").value = p.content;
+  } else {
+    el("blog-modal-title").textContent = "New Blog Post";
+    el("bm-id").value = "";
+    el("bm-title").value = "";
+    el("bm-icon").value = "";
+    el("bm-content").value = "";
+    el("bm-tag").value = "New Products";
+  }
+  el("blog-modal-error").classList.add("hidden");
+  openModal("blog-modal");
+}
+
+function saveBlogPost() {
+  var id = v("bm-id"), title = v("bm-title"), tag = v("bm-tag"), icon = v("bm-icon") || "📰", content = v("bm-content");
+  var err = el("blog-modal-error"); err.classList.add("hidden");
+  if (!title || !content) { showAlert(err, "Please fill in title and content."); return; }
+  if (id) {
+    var p = findBlogPost(id);
+    p.title = title; p.tag = tag; p.icon = icon; p.content = content;
+  } else {
+    blogPosts.push({id:"B"+Date.now(), title:title, tag:tag, icon:icon, content:content, author:"Admin", date:new Date().toISOString(), likes:[], comments:[]});
+  }
+  persist();
+  closeModal("blog-modal");
+  renderAdminBlog();
+}
+
+function deleteBlogPost(id) {
+  if (!confirm("Delete this blog post?")) return;
+  var newList = [];
+  for (var i = 0; i < blogPosts.length; i++) { if (blogPosts[i].id !== id) newList.push(blogPosts[i]); }
+  blogPosts = newList;
+  persist();
+  renderAdminBlog();
+}
+
+persist();
+renderHomeProducts();
+updateNav();
+var savedTheme = localStorage.getItem("nc_theme") || "light";
+document.documentElement.setAttribute("data-theme", savedTheme);
+el("theme-fab").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+</script>
+</body>
+</html>
